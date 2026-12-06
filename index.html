@@ -751,7 +751,7 @@
               <input type="file" id="prodSizeImageInput" accept="image/*" onchange="handleSizeImageUpload(event)" class="text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-cyan-600 file:text-white hover:file:bg-cyan-700 cursor-pointer w-full">
             </div>
             <div class="flex items-center gap-1.5">
-              <input type="text" id="prodSizeText" placeholder="Nhập kích thước (VD: Cao 12cm, Rộng 8cm, Dài 15cm)..." class="flex-1 px-2.5 py-1 border border-cyan-300 rounded-lg text-xs bg-white outline-none focus:ring-1 focus:ring-cyan-500 font-semibold">
+              <input type="text" id="prodSizeText" placeholder="Nhập kích thước (VD: Cao 10cm, Ngang 5cm)..." class="flex-1 px-2.5 py-1 border border-cyan-300 rounded-lg text-xs bg-white outline-none focus:ring-1 focus:ring-cyan-500 font-semibold">
               <button type="button" id="btnAiDrawRuler" onclick="generateAiSizeRulerImage()" class="px-2.5 py-1 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-lg text-[11px] font-bold shadow-sm shrink-0 flex items-center gap-1" title="AI tự động nhận diện vật thể trên ảnh và vẽ đường thước đo">
                 <i class="fa-solid fa-wand-magic-sparkles"></i> AI Tạo Thước
               </button>
@@ -808,17 +808,19 @@
   </div>
 
   <!-- MODAL XEM ẢNH (HỖ TRỢ TẢI 1 TẤM ĐANG XEM, CHỌN NHIỀU TẤM HOẶC TẢI TẤT CẢ) -->
-  <div id="imageViewerModal" class="fixed inset-0 bg-slate-900/85 backdrop-blur-sm items-center justify-center p-3 sm:p-5 z-50 hidden">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-4 space-y-3">
-      <div class="flex justify-between items-center border-b border-slate-100 pb-2 gap-2 flex-wrap">
-        <h4 id="viewerTitle" class="text-xs sm:text-sm font-bold text-slate-800 truncate">Xem Hình Ảnh</h4>
-        <div class="flex items-center gap-1.5 flex-wrap shrink-0">
+  <div id="imageViewerModal" onclick="if(event.target === this) closeImageViewer()" class="fixed inset-0 bg-slate-900/85 backdrop-blur-sm items-center justify-center p-2.5 sm:p-5 z-50 hidden">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-3 sm:p-4 space-y-2.5 max-h-[94vh] flex flex-col">
+      <div class="border-b border-slate-100 pb-2 space-y-2 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <h4 id="viewerTitle" class="text-xs sm:text-sm font-bold text-slate-800 truncate flex-1 min-w-0">Xem Hình Ảnh</h4>
+          <button type="button" onclick="closeImageViewer()" class="w-8 h-8 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 flex items-center justify-center shrink-0 shadow-xs" title="Đóng"><i class="fa-solid fa-xmark text-base"></i></button>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
           <button id="btnDownloadCurrentViewer" onclick="downloadCurrentViewedImage(this)" class="px-2.5 py-1 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-[11px] font-semibold transition shadow-sm" title="Chỉ tải tấm ảnh đang hiển thị"><i class="fa-solid fa-image mr-1"></i> Tải ảnh này</button>
           <button id="btnToggleSelectModeViewer" onclick="toggleViewerSelectMode()" class="hidden px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-lg text-[11px] font-semibold transition" title="Tích chọn từng tấm ảnh muốn tải"><i class="fa-solid fa-check-square mr-1"></i> Chọn ảnh</button>
           <button id="btnDownloadSelectedViewer" onclick="downloadViewerSelectedImages(this)" class="hidden px-2.5 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-[11px] font-bold transition shadow-sm"><i class="fa-solid fa-cloud-arrow-down mr-1"></i> Tải đã chọn (<span id="viewerSelectedCount">0</span>)</button>
           <button id="btnDownloadAllViewer" onclick="downloadViewerAllImages(this)" class="hidden px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-semibold transition shadow-sm"><i class="fa-solid fa-download mr-1"></i> Tải tất cả</button>
           <button id="btnCopyImgLink" onclick="copyCurrentViewerLink()" class="hidden px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-[11px] font-semibold transition"><i class="fa-solid fa-link mr-1"></i> Copy Link</button>
-          <button onclick="closeImageViewer()" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600"><i class="fa-solid fa-xmark text-base"></i></button>
         </div>
       </div>
       <div id="viewerSelectBar" class="hidden px-3 py-1.5 bg-indigo-50 border border-indigo-200 rounded-xl flex items-center justify-between gap-2 text-[11px] text-indigo-900">
@@ -828,7 +830,7 @@
           <button type="button" onclick="selectAllViewerThumbs(false)" class="font-bold text-slate-600 hover:underline">Bỏ chọn</button>
         </div>
       </div>
-      <div class="h-80 sm:h-[440px] bg-slate-100 rounded-xl overflow-hidden flex items-center justify-center p-2"><img id="viewerMainImg" src="" class="max-h-full max-w-full object-contain rounded-lg shadow-sm"></div>
+      <div class="h-64 sm:h-[420px] bg-slate-100 rounded-xl overflow-hidden flex items-center justify-center p-2 shrink"><img id="viewerMainImg" src="" class="max-h-full max-w-full object-contain rounded-lg shadow-sm"></div>
       <div id="viewerThumbnails" class="flex gap-2.5 justify-center overflow-x-auto p-1 flex-wrap"></div>
     </div>
   </div>
@@ -2356,9 +2358,9 @@
     function parseDimensionsFromText(text) {
       const s = String(text || "");
       let height = "", width = "", length = "";
-      const mH = s.match(/(?:cao|c|height|h)\s*[:=]?\s*([0-9.,]+\s*(?:cm|mm|m)?)/i);
-      const mW = s.match(/(?:rộng|rong|r|width|w)\s*[:=]?\s*([0-9.,]+\s*(?:cm|mm|m)?)/i);
-      const mL = s.match(/(?:dài|dai|d|length|l)\s*[:=]?\s*([0-9.,]+\s*(?:cm|mm|m)?)/i);
+      const mH = s.match(/(?:cao|chiều\s*cao|c|height|h)\s*[:=]?\s*([0-9.,]+\s*(?:cm|mm|m)?)/i);
+      const mW = s.match(/(?:rộng|chiều\s*rộng|ngang|bề\s*ngang|chiều\s*ngang|r|width|w)\s*[:=]?\s*([0-9.,]+\s*(?:cm|mm|m)?)/i);
+      const mL = s.match(/(?:dài|chiều\s*dài|d|length|l)\s*[:=]?\s*([0-9.,]+\s*(?:cm|mm|m)?)/i);
       if (mH) height = mH[1].trim();
       if (mW) width = mW[1].trim();
       if (mL) length = mL[1].trim();
@@ -2384,81 +2386,155 @@
       const y2 = Math.round((box[2] / 1000) * h);
 
       const scale = Math.max(1, w / 800);
-      const lw = Math.round(3 * scale);
-      const tick = Math.round(10 * scale);
-      const fs = Math.round(22 * scale);
+      const fs = Math.round(20 * scale);
 
-      function drawArrowLine(ax1, ay1, ax2, ay2, label, color) {
+      function drawRealisticRuler(rx, ry, rw, rh, isVertical, label, accentColor) {
         if (!label) return;
         ctx.save();
-        ctx.strokeStyle = color;
-        ctx.fillStyle = color;
-        ctx.lineWidth = lw;
 
+        // Đổ bóng nhẹ cho thanh thước nổi bật trên mọi nền ảnh
+        ctx.shadowColor = "rgba(15, 23, 42, 0.35)";
+        ctx.shadowBlur = Math.round(6 * scale);
+        ctx.shadowOffsetX = Math.round(2 * scale);
+        ctx.shadowOffsetY = Math.round(2 * scale);
+
+        // Thân thước kẻ màu vàng gỗ/nhựa kỹ thuật
+        ctx.fillStyle = "rgba(254, 240, 138, 0.95)";
         ctx.beginPath();
-        ctx.moveTo(ax1, ay1);
-        ctx.lineTo(ax2, ay2);
+        if (ctx.roundRect) ctx.roundRect(rx, ry, rw, rh, 4 * scale);
+        else ctx.rect(rx, ry, rw, rh);
+        ctx.fill();
+
+        // Viền thước kẻ
+        ctx.shadowColor = "transparent";
+        ctx.strokeStyle = "#92400e";
+        ctx.lineWidth = Math.max(1.5, 1.8 * scale);
         ctx.stroke();
 
-        const isVert = Math.abs(ax2 - ax1) < Math.abs(ay2 - ay1);
-        ctx.beginPath();
-        if (isVert) {
-          ctx.moveTo(ax1 - tick, ay1); ctx.lineTo(ax1 + tick, ay1);
-          ctx.moveTo(ax2 - tick, ay2); ctx.lineTo(ax2 + tick, ay2);
+        // Vạch chia độ mm / 0.5cm / 1cm như thước kẻ thật
+        const step = Math.max(5, Math.round(7 * scale));
+        ctx.strokeStyle = "#451a03";
+        if (isVertical) {
+          const totalTicks = Math.floor(rh / step);
+          for (let i = 1; i < totalTicks; i++) {
+            const ty = ry + i * step;
+            let tickLen = rw * 0.28;
+            ctx.lineWidth = Math.max(1, 1 * scale);
+            if (i % 10 === 0) {
+              tickLen = rw * 0.62;
+              ctx.lineWidth = Math.max(1.5, 1.8 * scale);
+            } else if (i % 5 === 0) {
+              tickLen = rw * 0.45;
+              ctx.lineWidth = Math.max(1.2, 1.4 * scale);
+            }
+            ctx.beginPath();
+            ctx.moveTo(rx, ty);
+            ctx.lineTo(rx + tickLen, ty);
+            ctx.stroke();
+          }
         } else {
-          ctx.moveTo(ax1, ay1 - tick); ctx.lineTo(ax1, ay1 + tick);
-          ctx.moveTo(ax2, ay2 - tick); ctx.lineTo(ax2, ay2 + tick);
+          const totalTicks = Math.floor(rw / step);
+          for (let i = 1; i < totalTicks; i++) {
+            const tx = rx + i * step;
+            let tickLen = rh * 0.28;
+            ctx.lineWidth = Math.max(1, 1 * scale);
+            if (i % 10 === 0) {
+              tickLen = rh * 0.62;
+              ctx.lineWidth = Math.max(1.5, 1.8 * scale);
+            } else if (i % 5 === 0) {
+              tickLen = rh * 0.45;
+              ctx.lineWidth = Math.max(1.2, 1.4 * scale);
+            }
+            ctx.beginPath();
+            ctx.moveTo(tx, ry);
+            ctx.lineTo(tx, ry + tickLen);
+            ctx.stroke();
+          }
+        }
+
+        // Đường gióng nét đứt nối từ mép sản phẩm tới 2 đầu thước
+        ctx.save();
+        ctx.setLineDash([4 * scale, 4 * scale]);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+        ctx.lineWidth = Math.max(1.5, 1.5 * scale);
+        ctx.beginPath();
+        if (isVertical) {
+          ctx.moveTo(x2, y1); ctx.lineTo(rx, y1);
+          ctx.moveTo(x2, y2); ctx.lineTo(rx, y2);
+        } else {
+          ctx.moveTo(x1, y2); ctx.lineTo(x1, ry);
+          ctx.moveTo(x2, y2); ctx.lineTo(x2, ry);
         }
         ctx.stroke();
+        ctx.restore();
 
+        // Nhãn số đo đặt gọn cạnh thanh thước
         ctx.font = `bold ${fs}px sans-serif`;
-        const tw = ctx.measureText(label).width + Math.round(18 * scale);
-        const th = fs + Math.round(12 * scale);
-        let mx = (ax1 + ax2) / 2, my = (ay1 + ay2) / 2;
-        if (isVert) mx = Math.min(w - tw / 2 - 8, mx + tw / 2 + 10 * scale);
-        else my = Math.min(h - th / 2 - 8, my + th / 2 + 10 * scale);
+        const padX = Math.round(10 * scale);
+        const tw = ctx.measureText(label).width + padX * 2;
+        const th = fs + Math.round(10 * scale);
+        let bx = rx + rw / 2 - tw / 2;
+        let by = ry + rh / 2 - th / 2;
 
-        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+        if (isVertical) {
+          bx = rx + rw + 8 * scale;
+          if (bx + tw > w - 6) bx = Math.max(6, rx - tw - 8 * scale);
+        } else {
+          by = ry + rh + 8 * scale;
+          if (by + th > h - 6) by = Math.max(6, ry - th - 8 * scale);
+          bx = Math.min(Math.max(6, bx), w - tw - 6);
+        }
+
+        ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
         ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(mx - tw / 2, my - th / 2, tw, th, 8 * scale);
-        else ctx.rect(mx - tw / 2, my - th / 2, tw, th);
+        if (ctx.roundRect) ctx.roundRect(bx, by, tw, th, 7 * scale);
+        else ctx.rect(bx, by, tw, th);
         ctx.fill();
-        ctx.strokeStyle = color;
-        ctx.lineWidth = Math.max(2, Math.round(2 * scale));
+        ctx.strokeStyle = accentColor;
+        ctx.lineWidth = Math.max(2, 2 * scale);
         ctx.stroke();
 
         ctx.fillStyle = "#ffffff";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(label, mx, my);
+        ctx.fillText(label, bx + tw / 2, by + th / 2);
+
         ctx.restore();
       }
 
+      const rulerThick = Math.round(22 * scale);
+      const gap = Math.round(10 * scale);
+
+      // 1. Thước dọc (Chiều Cao) nằm bên phải sản phẩm
       if (dims.height) {
-        const rx = Math.min(w - 24 * scale, x2 + 16 * scale);
-        drawArrowLine(rx, y1, rx, y2, `Cao: ${dims.height}`, "#06b6d4");
-      }
-      if (dims.width) {
-        const by = Math.min(h - 24 * scale, y2 + 16 * scale);
-        drawArrowLine(x1, by, x2, by, `Rộng: ${dims.width}`, "#f59e0b");
-      }
-      if (dims.length) {
-        if (!dims.width) {
-          const by = Math.min(h - 24 * scale, y2 + 16 * scale);
-          drawArrowLine(x1, by, x2, by, `Dài: ${dims.length}`, "#10b981");
-        } else {
-          const ty = Math.max(24 * scale, y1 - 16 * scale);
-          drawArrowLine(x1, ty, x2, ty, `Dài: ${dims.length}`, "#10b981");
-        }
+        const rx = Math.min(w - rulerThick - 8 * scale, x2 + gap);
+        const rh = Math.max(30 * scale, y2 - y1);
+        drawRealisticRuler(rx, y1, rulerThick, rh, true, `Cao: ${dims.height}`, "#38bdf8");
       }
 
-      return cv.toDataURL('image/jpeg', 0.9);
+      // 2. Thước ngang (Chiều Ngang / Rộng) nằm phía dưới sản phẩm
+      const horizVal = dims.width || (!dims.width && dims.length ? dims.length : "");
+      const horizPrefix = dims.width ? "Ngang" : "Dài";
+      if (horizVal) {
+        const ry = Math.min(h - rulerThick - 8 * scale, y2 + gap);
+        const rw = Math.max(30 * scale, x2 - x1);
+        drawRealisticRuler(x1, ry, rw, rulerThick, false, `${horizPrefix}: ${horizVal}`, "#fbbf24");
+      }
+
+      // 3. Nếu có cả 3 thông số (Cao + Ngang + Dài), vẽ thêm thước Dài phía trên sản phẩm
+      if (dims.width && dims.length) {
+        const ty = Math.max(8 * scale, y1 - rulerThick - gap);
+        const rw = Math.max(30 * scale, x2 - x1);
+        drawRealisticRuler(x1, ty, rw, rulerThick, false, `Dài: ${dims.length}`, "#34d399");
+      }
+
+      return cv.toDataURL('image/jpeg', 0.92);
     }
 
     async function generateAiSizeRulerImage() {
       const sizeText = document.getElementById('prodSizeText').value.trim();
       if (!sizeText) {
-        alert("Vui lòng nhập mô tả kích thước (VD: Cao 12cm, Rộng 8cm, Dài 15cm) trước khi bấm AI Tạo Thước!");
+        alert("Vui lòng nhập mô tả kích thước (VD: Cao 10cm, Ngang 5cm) trước khi bấm AI Tạo Thước!");
         document.getElementById('prodSizeText').focus();
         return;
       }
@@ -2473,7 +2549,7 @@
       const stTxt = document.getElementById('sizeUploadStatusText');
       btn.disabled = true; btn.classList.add('opacity-60');
       st.classList.remove('hidden');
-      stTxt.innerText = "AI đang phân tích khung sản phẩm và vẽ thước đo...";
+      stTxt.innerText = "AI đang phân tích khung sản phẩm và vẽ thước kẻ đo...";
 
       try {
         const imgEl = await new Promise((resolve, reject) => {
@@ -2495,7 +2571,7 @@
         let dims = parseDimensionsFromText(sizeText);
 
         if (geminiApiKey) {
-          const prompt = `Detect the main handmade/product item in this image and parse the Vietnamese size description: "${sizeText}". Return ONLY valid JSON with keys: "box_2d" (array [ymin, xmin, ymax, xmax] scaled 0 to 1000 around the main object), "height" (string or empty), "width" (string or empty), "length" (string or empty).`;
+          const prompt = `Detect the main handmade/product item in this image and parse the Vietnamese size description: "${sizeText}". Note: in Vietnamese "ngang" or "rộng" both mean horizontal width ("width"). Return ONLY valid JSON with keys: "box_2d" (array [ymin, xmin, ymax, xmax] scaled 0 to 1000 around the main object), "height" (string or empty), "width" (string or empty), "length" (string or empty).`;
           const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
