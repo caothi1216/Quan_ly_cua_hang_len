@@ -260,7 +260,7 @@
             <div class="flex items-center gap-1.5 w-full sm:w-auto sm:flex-1 sm:justify-end sm:order-2 min-w-0">
               <div class="relative flex-1 sm:flex-initial sm:w-60">
                 <i class="fa-solid fa-magnifying-glass absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
-                <input type="text" id="searchInput" oninput="currentTablePage=1; renderTable()" placeholder="Tìm tên, SKU, thông số sản phẩm..." class="w-full pl-6 pr-2 py-1 text-[11px] border border-slate-300 rounded-lg bg-white focus:ring-1 focus:ring-blue-500 outline-none truncate">
+                <input type="text" id="searchInput" oninput="currentTablePage=1; renderTable()" placeholder="Tìm tên, SKU, mô tả sản phẩm..." class="w-full pl-6 pr-2 py-1 text-[11px] border border-slate-300 rounded-lg bg-white focus:ring-1 focus:ring-blue-500 outline-none truncate">
               </div>
               <select id="filterCategory" onchange="currentTablePage=1; renderTable()" class="px-1.5 sm:px-2 py-1 text-[11px] border border-slate-300 rounded-lg bg-white outline-none shrink-0 max-w-[115px] sm:max-w-[150px]"><option value="ALL">Phân loại</option></select>
               <button onclick="toggleCompactStats()" id="btnToggleStats" class="sm:hidden px-2 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-[10px] font-bold shrink-0"><i class="fa-solid fa-chevron-up"></i></button>
@@ -284,19 +284,18 @@
 
         <!-- BẢNG DỮ LIỆU SẢN PHẨM -->
         <div class="flex-1 overflow-auto mx-2 sm:mx-5 my-2 bg-white rounded-xl border border-slate-200 shadow-sm">
-          <table class="w-full text-left text-xs text-slate-600 min-w-[1050px] sm:min-w-full">
+          <table class="w-full text-left text-xs text-slate-600 min-w-[980px] sm:min-w-full">
             <thead class="bg-slate-100 border-b border-slate-200 text-slate-700 uppercase font-semibold text-[10px] sm:text-[11px] sticky top-0 z-20 shadow-sm">
               <tr>
                 <th class="px-2 sm:px-3 py-2.5 text-center w-24 sm:w-32 bg-slate-100 sticky-img-th">Ảnh SP</th>
+                <th class="px-2 sm:px-3 py-2.5 text-center w-24 sm:w-28 bg-slate-100">Kích Thước SP</th>
                 <th class="px-2 py-2.5 text-center w-20 sm:w-24 bg-slate-100">Video SP</th>
-                <th class="px-3 sm:px-4 py-2.5 bg-slate-100">Sản Phẩm & Kỹ Thuật</th>
+                <th class="px-3 sm:px-4 py-2.5 bg-slate-100">Sản Phẩm & Mô Tả</th>
                 <th class="px-2 sm:px-3 py-2.5 bg-slate-100">Phân Loại</th>
                 <th class="px-2 sm:px-3 py-2.5 text-center w-28 bg-slate-100">Công Thức</th>
                 <th class="px-2 py-2.5 text-center w-14 bg-slate-100">Đã Bán</th>
                 <th class="px-2 py-2.5 text-center w-14 bg-slate-100">Tồn Kho</th>
-                <th class="px-2 py-2.5 text-right bg-slate-100">Giá Nhập</th>
                 <th class="px-2 py-2.5 text-right bg-slate-100">Giá Bán</th>
-                <th class="px-2 py-2.5 text-right bg-slate-100">Phí & Thuế</th>
                 <th class="px-2 py-2.5 text-right bg-slate-100">LN Đơn Vị</th>
                 <th class="px-2 py-2.5 text-center bg-slate-100">Trạng Thái</th>
                 <th class="px-2 py-2.5 text-center bg-slate-100">Thao Tác</th>
@@ -661,13 +660,18 @@
         <div>
           <label class="block font-semibold text-slate-700 mb-1">URL Google Apps Script Web App:</label>
           <input type="url" id="gsheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-emerald-500 outline-none">
-          <p class="text-[10px] text-slate-500 mt-1.5">* Tự tạo 4 thư mục: <b>Backup</b>, <b>Sản phẩm</b>, <b>Anh_Lo_Hang</b> và <b>Chi_Tieu</b>.</p>
+          <p class="text-[10px] text-slate-500 mt-1">* Tự tạo 4 thư mục: <b>Backup</b>, <b>Sản phẩm</b>, <b>Anh_Lo_Hang</b> và <b>Chi_Tieu</b>.</p>
+        </div>
+        <div class="pt-2 border-t border-slate-100">
+          <label class="block font-semibold text-cyan-800 mb-1"><i class="fa-solid fa-wand-magic-sparkles text-cyan-600 mr-1"></i> Gemini AI API Key (Tạo thước đo kích thước tự động):</label>
+          <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..." class="w-full px-3 py-2 border border-cyan-300 rounded-lg text-xs focus:ring-1 focus:ring-cyan-500 outline-none">
+          <p class="text-[10px] text-slate-500 mt-1">* Lấy miễn phí tại <b>aistudio.google.com</b> để AI tự nhận diện khung sản phẩm và vẽ đường thước đo Dài / Rộng / Cao.</p>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
           <button type="button" onclick="pushToGoogleSheet(true)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-semibold transition"><i class="fa-solid fa-cloud-arrow-up text-blue-600 mr-1"></i> Đẩy ngay lên Sheet</button>
           <div class="flex gap-2">
             <button type="button" onclick="closeSheetConfigModal()" class="px-3 py-1.5 border border-slate-200 rounded-lg font-medium hover:bg-slate-50">Đóng</button>
-            <button type="button" onclick="saveSheetConfig()" class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-semibold shadow-sm">Lưu Link</button>
+            <button type="button" onclick="saveSheetConfig()" class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-semibold shadow-sm">Lưu Cấu Hình</button>
           </div>
         </div>
       </div>
@@ -678,13 +682,13 @@
   <div id="techSpecModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4 z-50">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
       <div class="px-4 py-3 border-b border-slate-100 flex justify-between items-center bg-indigo-50">
-        <div class="flex items-center gap-2 min-w-0"><div class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-microchip"></i></div><div class="min-w-0"><h3 id="specModalTitle" class="font-bold text-slate-900 text-xs sm:text-sm truncate">Chi Tiết Kỹ Thuật</h3><p id="specModalCategory" class="text-[10px] text-indigo-700 font-semibold">Phân loại</p></div></div>
+        <div class="flex items-center gap-2 min-w-0"><div class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-microchip"></i></div><div class="min-w-0"><h3 id="specModalTitle" class="font-bold text-slate-900 text-xs sm:text-sm truncate">Mô Tả Sản Phẩm</h3><p id="specModalCategory" class="text-[10px] text-indigo-700 font-semibold">Phân loại</p></div></div>
         <button onclick="closeTechSpecModal()" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-600 shrink-0"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="p-4 space-y-3 text-xs">
         <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
           <div id="specModalSellerRow" class="hidden pb-1.5 border-b border-slate-200"><span class="font-bold text-slate-800"><i class="fa-solid fa-user-tag text-teal-600 mr-1"></i> Người bán / Nguồn:</span><span id="specModalSeller" class="text-slate-700 font-semibold ml-1"></span></div>
-          <div><span class="font-bold text-slate-800 block mb-0.5"><i class="fa-solid fa-sliders text-blue-600 mr-1"></i> Thông số kỹ thuật:</span><p id="specModalSpecs" class="text-slate-600 whitespace-pre-line leading-relaxed"></p></div>
+          <div><span class="font-bold text-slate-800 block mb-0.5"><i class="fa-solid fa-align-left text-blue-600 mr-1"></i> Mô tả sản phẩm:</span><p id="specModalSpecs" class="text-slate-600 whitespace-pre-line leading-relaxed"></p></div>
           <div class="border-t border-slate-200 pt-2"><span class="font-bold text-emerald-700 block mb-0.5"><i class="fa-solid fa-thumbs-up mr-1"></i> Ưu điểm:</span><p id="specModalPros" class="text-slate-600 whitespace-pre-line leading-relaxed"></p></div>
           <div class="border-t border-slate-200 pt-2"><span class="font-bold text-amber-700 block mb-0.5"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Nhược điểm / Lưu ý:</span><p id="specModalCons" class="text-slate-600 whitespace-pre-line leading-relaxed"></p></div>
         </div>
@@ -728,11 +732,34 @@
           </div>
         </div>
         <div class="p-2.5 bg-indigo-50/50 rounded-xl border border-indigo-200/80 space-y-2">
-          <span class="block text-xs font-bold text-indigo-950"><i class="fa-solid fa-file-word text-blue-600 mr-1"></i> Mô tả kỹ thuật (Tự tạo file Word trong thư mục SP)</span>
-          <div><label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Thông số kỹ thuật</label><textarea id="prodSpecs" rows="2" placeholder="VD: Sợi 2.5mm, nặng 50g, màu kem, kim móc 3.0mm..." class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs bg-white focus:ring-1 focus:ring-indigo-500 outline-none"></textarea></div>
+          <span class="block text-xs font-bold text-indigo-950"><i class="fa-solid fa-align-left text-blue-600 mr-1"></i> Mô tả sản phẩm (Tự tạo file Word trong thư mục SP)</span>
+          <div><label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Mô tả chi tiết</label><textarea id="prodSpecs" rows="2" placeholder="VD: Sợi 2.5mm, nặng 50g, màu kem, kim móc 3.0mm..." class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs bg-white focus:ring-1 focus:ring-indigo-500 outline-none"></textarea></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div><label class="block text-[11px] font-semibold text-emerald-700 mb-0.5">Ưu điểm</label><textarea id="prodPros" rows="2" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs bg-white focus:ring-1 focus:ring-emerald-500 outline-none"></textarea></div>
             <div><label class="block text-[11px] font-semibold text-amber-700 mb-0.5">Nhược điểm / Lưu ý</label><textarea id="prodCons" rows="2" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs bg-white focus:ring-1 focus:ring-amber-500 outline-none"></textarea></div>
+          </div>
+        </div>
+
+        <!-- KHỐI KÍCH THƯỚC SẢN PHẨM (TỐI ĐA 1 HÌNH - TÍCH HỢP AI VẼ THƯỚC ĐO) -->
+        <div class="p-2.5 bg-cyan-50/70 rounded-xl border border-cyan-300/80 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label class="block text-xs font-bold text-cyan-950"><i class="fa-solid fa-ruler-combined text-cyan-600 mr-1"></i> Kích thước sản phẩm (Tối đa 1 hình - Tích hợp AI)</label>
+            <span id="sizeImgCountText" class="text-[10px] font-bold text-cyan-700">0/1 ảnh</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <input type="file" id="prodSizeImageInput" accept="image/*" onchange="handleSizeImageUpload(event)" class="text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-cyan-600 file:text-white hover:file:bg-cyan-700 cursor-pointer w-full">
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input type="text" id="prodSizeText" placeholder="Nhập kích thước (VD: Cao 12cm, Rộng 8cm, Dài 15cm)..." class="flex-1 px-2.5 py-1 border border-cyan-300 rounded-lg text-xs bg-white outline-none focus:ring-1 focus:ring-cyan-500 font-semibold">
+              <button type="button" id="btnAiDrawRuler" onclick="generateAiSizeRulerImage()" class="px-2.5 py-1 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-lg text-[11px] font-bold shadow-sm shrink-0 flex items-center gap-1" title="AI tự động nhận diện vật thể trên ảnh và vẽ đường thước đo">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> AI Tạo Thước
+              </button>
+            </div>
+          </div>
+          <p id="sizeUploadStatus" class="text-[10px] text-cyan-700 font-semibold hidden"><i class="fa-solid fa-spinner fa-spin mr-1"></i> <span id="sizeUploadStatusText">Đang xử lý ảnh kích thước...</span></p>
+          <div id="previewSizeContainer" class="flex items-center justify-center min-h-[76px] p-2 bg-white rounded-lg border border-dashed border-cyan-300">
+            <span class="text-[10px] text-slate-400 italic">Chưa có ảnh kích thước (Tải 1 ảnh SP + nhập Dài/Rộng/Cao rồi bấm AI Tạo Thước)</span>
           </div>
         </div>
         <div>
@@ -768,17 +795,9 @@
             <option value="Hết hàng">Hết hàng</option>
           </select>
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div><label class="block text-xs font-semibold text-slate-700 mb-1">Giá nhập (₫) (*)</label><input required type="number" id="prodCost" min="0" step="1000" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-medium outline-none"></div>
-          <div><label class="block text-xs font-semibold text-slate-700 mb-1">Giá bán (₫) (*)</label><input required type="number" id="prodPrice" min="0" step="1000" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-bold text-blue-600 outline-none"></div>
-        </div>
-        <div class="p-2 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
-          <span class="block text-xs font-bold text-slate-700"><i class="fa-solid fa-coins text-amber-500 mr-1"></i> Chi phí & Thuế mỗi đơn vị</span>
-          <div class="grid grid-cols-3 gap-2">
-            <div><label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Thuế (%)</label><input type="number" id="prodTaxRate" min="0" max="100" step="0.5" value="0" class="w-full px-2 py-1 border border-slate-300 rounded-md text-xs outline-none"></div>
-            <div><label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Phí sàn (%)</label><input type="number" id="prodPlatformFee" min="0" max="100" step="0.5" value="0" class="w-full px-2 py-1 border border-slate-300 rounded-md text-xs outline-none"></div>
-            <div><label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Phí khác (₫)</label><input type="number" id="prodOtherFee" min="0" step="500" value="0" class="w-full px-2 py-1 border border-slate-300 rounded-md text-xs outline-none"></div>
-          </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Giá bán (₫) (*)</label>
+          <input required type="number" id="prodPrice" min="0" step="1000" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-bold text-blue-600 outline-none">
         </div>
         <div class="flex justify-end gap-2 pt-2 border-t border-slate-100 shrink-0">
           <button type="button" onclick="closeModal()" class="px-3.5 py-1.5 border border-slate-200 rounded-lg text-xs font-medium hover:bg-slate-50">Hủy</button>
@@ -941,11 +960,12 @@
     const catalogFoldersRef = db.ref('tililen_catalogFolders');
     const expensesRef = db.ref('tililen_expenses');
     const settingsRef = db.ref('tililen_settings/gsheetUrl');
+    const aiKeyRef = db.ref('tililen_settings/geminiApiKey');
 
     const MASTER_PIN = "1216";
     const ADMIN_PIN = "121620";
     let products = [], batchGalleries = [], catalogFolders = [], expenses = [];
-    let currentImages = [], currentVideos = [], currentFormulaImages = [], currentFolderUrl = "";
+    let currentImages = [], currentVideos = [], currentFormulaImages = [], currentSizeImage = "", currentFolderUrl = "";
     let currentBatchImages = [], currentBatchOriginalImages = [], currentBatchFolderUrl = "";
     let deletedDriveUrls = [], currentTabFilter = 'ALL', currentView = 'management', activeConsultProduct = null;
     const ITEMS_PER_PAGE = 30;
@@ -975,6 +995,7 @@
     let viewerActiveImages = [], viewerActiveBaseName = "SanPham", activeVideoUrls = [], currentPlayingVideoUrl = "";
     let isEditable = false, pendingAdminAction = null, sheetConfigAuthorized = false;
     let googleSheetUrl = localStorage.getItem('tililen_gsheet_url') || "";
+    let geminiApiKey = localStorage.getItem('tililen_gemini_api_key') || "";
 
     function escapeHtml(str) {
       return String(str || "")
@@ -1010,6 +1031,8 @@
         pros: p.pros || "",
         cons: p.cons || "",
         formulaImages: Array.isArray(p.formulaImages) ? p.formulaImages : [],
+        sizeImage: p.sizeImage || "",
+        sizeText: p.sizeText || "",
         driveFolderUrl: p.driveFolderUrl || "",
         soldQty: Number(soldQty || 0),
         stockQty: Number(stockQty || 0),
@@ -1103,6 +1126,10 @@
       if (url) { googleSheetUrl = url; localStorage.setItem('tililen_gsheet_url', url); }
       updateSheetStatusUI();
     });
+    aiKeyRef.on('value', (snap) => {
+      const k = snap.val();
+      if (k) { geminiApiKey = k; localStorage.setItem('tililen_gemini_api_key', k); }
+    });
     function updateSheetStatusUI(syncingState = null) {
       const badge = document.getElementById('gsheet-status-badge');
       ['btnPullSheet', 'btnPushSheet', 'btnBackupDrive', 'btnSyncAllDrive'].forEach(id => {
@@ -1126,6 +1153,8 @@
     }
     function openSheetConfigModal() {
       document.getElementById('gsheetUrlInput').value = googleSheetUrl;
+      const aiInp = document.getElementById('geminiApiKeyInput');
+      if (aiInp) aiInp.value = geminiApiKey;
       document.getElementById('sheetConfigModal').classList.remove('hidden');
       document.getElementById('sheetConfigModal').classList.add('flex');
     }
@@ -1137,9 +1166,13 @@
     async function saveSheetConfig() {
       if (!sheetConfigAuthorized) { alert("Cần xác thực mã PIN bảo mật!"); return; }
       const url = document.getElementById('gsheetUrlInput').value.trim();
+      const aiKey = (document.getElementById('geminiApiKeyInput')?.value || "").trim();
       googleSheetUrl = url;
+      geminiApiKey = aiKey;
       localStorage.setItem('tililen_gsheet_url', url);
+      localStorage.setItem('tililen_gemini_api_key', aiKey);
       settingsRef.set(url);
+      aiKeyRef.set(aiKey);
       updateSheetStatusUI();
       closeSheetConfigModal();
       if (url) {
@@ -1179,6 +1212,11 @@
             }
           }
           p.formulaImages = updatedFormulaImgs;
+          if (p.sizeImage && p.sizeImage.startsWith("data:image")) {
+            const sRes = await uploadBase64ToDrive(p.sizeImage, p.name, `Kich_Thuoc_${Date.now()}.jpg`);
+            p.sizeImage = sRes.url;
+            if (sRes.folderUrl) p.driveFolderUrl = sRes.folderUrl;
+          }
           const infoRes = await fetch(googleSheetUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "save_product_info", product: p }) });
           const infoData = await infoRes.json();
           if (infoData.status === "success" && infoData.folderUrl) p.driveFolderUrl = infoData.folderUrl;
@@ -1798,7 +1836,7 @@
       document.getElementById('specModalCategory').innerText = p.category ? `Phân loại: ${p.category}` : "Sản phẩm TILI LEN";
       const sr = document.getElementById('specModalSellerRow');
       if (p.seller && p.seller.trim()) { sr.classList.remove('hidden'); document.getElementById('specModalSeller').innerText = p.seller; } else sr.classList.add('hidden');
-      document.getElementById('specModalSpecs').innerText = p.specs && p.specs.trim() ? p.specs : "Chưa cập nhật thông số kỹ thuật.";
+      document.getElementById('specModalSpecs').innerText = p.specs && p.specs.trim() ? p.specs : "Chưa cập nhật mô tả sản phẩm.";
       document.getElementById('specModalPros').innerText = p.pros && p.pros.trim() ? p.pros : "Chưa cập nhật ưu điểm.";
       document.getElementById('specModalCons').innerText = p.cons && p.cons.trim() ? p.cons : "Không có lưu ý đặc biệt.";
       document.getElementById('techSpecModal').classList.remove('hidden'); document.getElementById('techSpecModal').classList.add('flex');
@@ -1810,7 +1848,7 @@
       let msg = `🔧 *${p.name.toUpperCase()}* (${p.sku || ""})\n`;
       if (p.category) msg += `📂 Phân loại: ${p.category}\n`;
       msg += `💰 Giá bán: ${formatVND(p.price)}\n`;
-      if (p.specs) msg += `\n📋 *Thông số kỹ thuật:*\n${p.specs}\n`;
+      if (p.specs) msg += `\n📝 *Mô tả sản phẩm:*\n${p.specs}\n`;
       if (p.pros) msg += `\n✅ *Ưu điểm:*\n${p.pros}\n`;
       if (p.cons) msg += `\n⚠️ *Lưu ý:*\n${p.cons}\n`;
       if (vids.length) msg += `\n🎬 *Video thực tế:*\n${vids.join("\n")}\n`;
@@ -1923,7 +1961,7 @@
       document.getElementById('tablePageButtons').innerHTML = buildPaginationButtonsHtml(currentTablePage, totalPages, 'goToTablePage');
 
       if (!pageItems.length) {
-        tbody.innerHTML = `<tr><td colspan="13" class="text-center py-8 text-slate-400 text-xs">Không tìm thấy sản phẩm nào phù hợp.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="12" class="text-center py-8 text-slate-400 text-xs">Không tìm thấy sản phẩm nào phù hợp.</td></tr>`;
         return;
       }
 
@@ -1956,6 +1994,15 @@
             </div>
           </div>` : `<div class="w-14 h-14 sm:w-20 sm:h-20 rounded-xl bg-slate-100 border border-dashed border-slate-200 flex items-center justify-center text-slate-400 mx-auto"><i class="fa-regular fa-image text-base sm:text-xl"></i></div>`;
 
+        const sizeThumbSrc = p.sizeImage ? getOptimizedThumbUrl(p.sizeImage, 240) : "";
+        const sizeHtml = p.sizeImage ? `
+          <div class="flex flex-col items-center gap-1">
+            <div class="relative cursor-pointer inline-block group" onclick="viewProductSizeImage(${idx})">
+              <img src="${sizeThumbSrc}" loading="lazy" decoding="async" class="w-14 h-14 sm:w-20 sm:h-20 rounded-xl object-cover border-2 border-cyan-400 shadow-sm group-hover:scale-105 transition bg-slate-100">
+              <span class="absolute -bottom-1 -right-1 bg-cyan-600 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-full border border-white"><i class="fa-solid fa-ruler-combined"></i></span>
+            </div>
+            ${p.sizeText ? `<span class="text-[9px] font-bold text-cyan-800 bg-cyan-50 px-1.5 py-0.5 rounded border border-cyan-200 max-w-[100px] truncate" title="${escapeHtml(p.sizeText)}">${escapeHtml(p.sizeText)}</span>` : ''}
+          </div>` : (p.sizeText ? `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-cyan-50 text-cyan-800 border border-cyan-200 text-[10px] font-bold"><i class="fa-solid fa-ruler-combined text-[9px]"></i>${escapeHtml(p.sizeText)}</span>` : `<span class="text-[10px] text-slate-300 italic">Chưa có</span>`);
         const videoHtml = p.videos && p.videos.length ? renderVideoThumbCard(p.videos[0], p.videos.length, idx) : `<span class="text-[10px] text-slate-300 italic">Trống</span>`;
         const hasTech = (p.specs && p.specs.trim()) || (p.pros && p.pros.trim()) || (p.cons && p.cons.trim());
 
@@ -1985,26 +2032,25 @@
 
         const actionsHtml = `<div class="flex items-center justify-center gap-1 flex-wrap max-w-[110px] mx-auto">
           ${p.driveFolderUrl ? `<a href="${p.driveFolderUrl}" target="_blank" class="p-1.5 bg-yellow-50 hover:bg-yellow-100 text-yellow-700 rounded-lg text-xs" title="Thư mục Drive"><i class="fa-solid fa-folder"></i></a>` : ''}
-          <button onclick="openTechSpecModal(${idx})" class="p-1.5 ${hasTech ? 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'} rounded-lg text-xs" title="Chi tiết kỹ thuật"><i class="fa-solid fa-file-lines"></i></button>
+          <button onclick="openTechSpecModal(${idx})" class="p-1.5 ${hasTech ? 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'} rounded-lg text-xs" title="Mô tả sản phẩm"><i class="fa-solid fa-file-lines"></i></button>
           <button onclick="generatePdfInvoice(${idx})" class="p-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs" title="Xuất PDF"><i class="fa-solid fa-file-pdf"></i></button>
           ${isEditable ? `<button onclick="editProduct(${idx})" class="p-1.5 bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 rounded-lg text-xs" title="Sửa"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteProduct(${idx})" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-xs" title="Xóa"><i class="fa-solid fa-trash-can"></i></button>` : ''}
         </div>`;
 
         return `<tr class="hover:bg-slate-50/90 transition border-b border-slate-100">
           <td class="px-2 py-2.5 text-center align-middle sticky-img-td">${imgHtml}</td>
+          <td class="px-2 py-2.5 text-center align-middle">${sizeHtml}</td>
           <td class="px-2 py-2.5 text-center align-middle">${videoHtml}</td>
           <td class="px-3 sm:px-4 py-2.5 align-middle">
             <div class="font-bold text-slate-900 text-xs sm:text-[13px] leading-snug">${escapeHtml(p.name)}</div>
             <div class="text-[10px] text-blue-600 font-semibold mt-0.5">SKU: ${escapeHtml(fixedSku)} <span class="text-slate-400 font-normal">• Tổng: ${fin.totalQty}</span></div>
-            ${p.specs ? `<div class="text-[10px] text-slate-500 mt-0.5 line-clamp-1 max-w-[210px]" title="${escapeHtml(p.specs)}"><i class="fa-solid fa-sliders text-[9px] text-indigo-500 mr-1"></i>${escapeHtml(p.specs)}</div>` : ''}
+            ${p.specs ? `<div class="text-[10px] text-slate-500 mt-0.5 line-clamp-1 max-w-[210px]" title="${escapeHtml(p.specs)}"><i class="fa-solid fa-align-left text-[9px] text-indigo-500 mr-1"></i>${escapeHtml(p.specs)}</div>` : ''}
           </td>
           <td class="px-2 py-2.5 align-middle">${catBadge}</td>
           <td class="px-2 py-2.5 text-center align-middle">${formulaHtml}</td>
           <td class="px-2 py-2.5 text-center align-middle">${soldCellHtml}</td>
           <td class="px-2 py-2.5 text-center align-middle">${stockCellHtml}</td>
-          <td class="px-2 py-2.5 text-right font-medium text-slate-700 text-xs align-middle">${formatVND(fin.costUnit)}</td>
           <td class="px-2 py-2.5 text-right font-bold text-blue-600 text-xs align-middle">${formatVND(fin.priceUnit)}</td>
-          <td class="px-2 py-2.5 text-right align-middle"><div class="font-semibold text-rose-500 text-[11px] sm:text-xs">${formatVND(fin.totalFeeUnit)}</div><div class="text-[9px] text-slate-400">Sàn ${p.platformFee || 0}% | Thuế ${p.taxRate || 0}%</div></td>
           <td class="px-2 py-2.5 text-right font-bold text-xs align-middle ${fin.profitUnit >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${formatVND(fin.profitUnit)}</td>
           <td class="px-2 py-2.5 text-center align-middle"><select ${!isEditable ? 'disabled' : ''} onchange="updateProductStatus(${idx}, this.value)" class="text-[11px] px-2 py-1 rounded-full font-bold ${badgeStyle} border-0 ${isEditable ? 'cursor-pointer' : 'cursor-not-allowed opacity-90'} outline-none">
             <option value="Chờ xác nhận" ${p.status === 'Chờ xác nhận' ? 'selected' : ''}>Chờ xác nhận</option>
@@ -2253,6 +2299,260 @@
     }
     function readFileAsDataUrl(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); }); }
 
+    let currentSizeBase64ForAi = "";
+
+    function renderSizePreview() {
+      const box = document.getElementById('previewSizeContainer');
+      const cnt = document.getElementById('sizeImgCountText');
+      if (cnt) cnt.innerText = currentSizeImage ? "1/1 ảnh" : "0/1 ảnh";
+      if (!box) return;
+      if (!currentSizeImage) {
+        box.innerHTML = `<span class="text-[10px] text-slate-400 italic">Chưa có ảnh kích thước (Tải 1 ảnh SP + nhập Dài/Rộng/Cao rồi bấm AI Tạo Thước)</span>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden border-2 border-cyan-400 shadow-sm bg-slate-100">
+          <img src="${getOptimizedThumbUrl(currentSizeImage, 320)}" class="w-full h-full object-cover">
+          <span class="absolute bottom-0.5 left-0.5 bg-cyan-600/90 text-white text-[8px] font-bold px-1.5 rounded">${currentSizeImage.startsWith('http') ? 'Drive' : 'Ảnh đo'}</span>
+          <button type="button" onclick="removeSizeImage()" class="absolute top-1 right-1 bg-rose-600 hover:bg-rose-700 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] shadow-sm" title="Xóa ảnh kích thước">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>`;
+    }
+
+    function removeSizeImage() {
+      if (currentSizeImage && currentSizeImage.startsWith("http")) deletedDriveUrls.push(currentSizeImage);
+      currentSizeImage = "";
+      currentSizeBase64ForAi = "";
+      renderSizePreview();
+    }
+
+    async function handleSizeImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const prodName = document.getElementById('prodName').value.trim();
+      const st = document.getElementById('sizeUploadStatus');
+      const stTxt = document.getElementById('sizeUploadStatusText');
+      st.classList.remove('hidden');
+      stTxt.innerText = "Đang tải ảnh kích thước...";
+      try {
+        const b64 = await compressImage(file, 1200, 0.88);
+        currentSizeBase64ForAi = b64;
+        if (currentSizeImage && currentSizeImage.startsWith("http")) deletedDriveUrls.push(currentSizeImage);
+        if (prodName && googleSheetUrl) {
+          const res = await uploadBase64ToDrive(b64, prodName, `Kich_Thuoc_${Date.now()}.jpg`);
+          currentSizeImage = res.url;
+          if (res.folderUrl) currentFolderUrl = res.folderUrl;
+        } else {
+          currentSizeImage = b64;
+        }
+      } finally {
+        st.classList.add('hidden');
+        renderSizePreview();
+        e.target.value = '';
+      }
+    }
+
+    function parseDimensionsFromText(text) {
+      const s = String(text || "");
+      let height = "", width = "", length = "";
+      const mH = s.match(/(?:cao|c|height|h)\s*[:=]?\s*([0-9.,]+\s*(?:cm|mm|m)?)/i);
+      const mW = s.match(/(?:rộng|rong|r|width|w)\s*[:=]?\s*([0-9.,]+\s*(?:cm|mm|m)?)/i);
+      const mL = s.match(/(?:dài|dai|d|length|l)\s*[:=]?\s*([0-9.,]+\s*(?:cm|mm|m)?)/i);
+      if (mH) height = mH[1].trim();
+      if (mW) width = mW[1].trim();
+      if (mL) length = mL[1].trim();
+      if (!height && !width && !length && s.trim()) {
+        const parts = s.split(/[xX×*]/).map(x => x.trim()).filter(Boolean);
+        if (parts.length >= 2) { height = parts[0]; width = parts[1]; if (parts[2]) length = parts[2]; }
+        else { height = s.trim(); }
+      }
+      return { height, width, length };
+    }
+
+    function drawRulerOverlayOnCanvas(imgEl, box, dims) {
+      const cv = document.createElement('canvas');
+      let w = imgEl.naturalWidth || imgEl.width, h = imgEl.naturalHeight || imgEl.height;
+      if (w > 1200) { h = Math.round((h * 1200) / w); w = 1200; }
+      cv.width = w; cv.height = h;
+      const ctx = cv.getContext('2d');
+      ctx.drawImage(imgEl, 0, 0, w, h);
+
+      const x1 = Math.round((box[1] / 1000) * w);
+      const y1 = Math.round((box[0] / 1000) * h);
+      const x2 = Math.round((box[3] / 1000) * w);
+      const y2 = Math.round((box[2] / 1000) * h);
+
+      const scale = Math.max(1, w / 800);
+      const lw = Math.round(3 * scale);
+      const tick = Math.round(10 * scale);
+      const fs = Math.round(22 * scale);
+
+      function drawArrowLine(ax1, ay1, ax2, ay2, label, color) {
+        if (!label) return;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = lw;
+
+        ctx.beginPath();
+        ctx.moveTo(ax1, ay1);
+        ctx.lineTo(ax2, ay2);
+        ctx.stroke();
+
+        const isVert = Math.abs(ax2 - ax1) < Math.abs(ay2 - ay1);
+        ctx.beginPath();
+        if (isVert) {
+          ctx.moveTo(ax1 - tick, ay1); ctx.lineTo(ax1 + tick, ay1);
+          ctx.moveTo(ax2 - tick, ay2); ctx.lineTo(ax2 + tick, ay2);
+        } else {
+          ctx.moveTo(ax1, ay1 - tick); ctx.lineTo(ax1, ay1 + tick);
+          ctx.moveTo(ax2, ay2 - tick); ctx.lineTo(ax2, ay2 + tick);
+        }
+        ctx.stroke();
+
+        ctx.font = `bold ${fs}px sans-serif`;
+        const tw = ctx.measureText(label).width + Math.round(18 * scale);
+        const th = fs + Math.round(12 * scale);
+        let mx = (ax1 + ax2) / 2, my = (ay1 + ay2) / 2;
+        if (isVert) mx = Math.min(w - tw / 2 - 8, mx + tw / 2 + 10 * scale);
+        else my = Math.min(h - th / 2 - 8, my + th / 2 + 10 * scale);
+
+        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(mx - tw / 2, my - th / 2, tw, th, 8 * scale);
+        else ctx.rect(mx - tw / 2, my - th / 2, tw, th);
+        ctx.fill();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = Math.max(2, Math.round(2 * scale));
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, mx, my);
+        ctx.restore();
+      }
+
+      if (dims.height) {
+        const rx = Math.min(w - 24 * scale, x2 + 16 * scale);
+        drawArrowLine(rx, y1, rx, y2, `Cao: ${dims.height}`, "#06b6d4");
+      }
+      if (dims.width) {
+        const by = Math.min(h - 24 * scale, y2 + 16 * scale);
+        drawArrowLine(x1, by, x2, by, `Rộng: ${dims.width}`, "#f59e0b");
+      }
+      if (dims.length) {
+        if (!dims.width) {
+          const by = Math.min(h - 24 * scale, y2 + 16 * scale);
+          drawArrowLine(x1, by, x2, by, `Dài: ${dims.length}`, "#10b981");
+        } else {
+          const ty = Math.max(24 * scale, y1 - 16 * scale);
+          drawArrowLine(x1, ty, x2, ty, `Dài: ${dims.length}`, "#10b981");
+        }
+      }
+
+      return cv.toDataURL('image/jpeg', 0.9);
+    }
+
+    async function generateAiSizeRulerImage() {
+      const sizeText = document.getElementById('prodSizeText').value.trim();
+      if (!sizeText) {
+        alert("Vui lòng nhập mô tả kích thước (VD: Cao 12cm, Rộng 8cm, Dài 15cm) trước khi bấm AI Tạo Thước!");
+        document.getElementById('prodSizeText').focus();
+        return;
+      }
+      const sourceUrl = currentSizeBase64ForAi || currentSizeImage || (currentImages[0] || "");
+      if (!sourceUrl) {
+        alert("Vui lòng chọn 1 ảnh sản phẩm vào ô Kích thước sản phẩm trước!");
+        return;
+      }
+
+      const btn = document.getElementById('btnAiDrawRuler');
+      const st = document.getElementById('sizeUploadStatus');
+      const stTxt = document.getElementById('sizeUploadStatusText');
+      btn.disabled = true; btn.classList.add('opacity-60');
+      st.classList.remove('hidden');
+      stTxt.innerText = "AI đang phân tích khung sản phẩm và vẽ thước đo...";
+
+      try {
+        const imgEl = await new Promise((resolve, reject) => {
+          const im = new Image();
+          im.crossOrigin = "anonymous";
+          im.onload = () => resolve(im);
+          im.onerror = () => reject(new Error("Không thể tải ảnh để vẽ thước đo. Hãy tải ảnh trực tiếp từ máy lên ô Kích thước!"));
+          im.src = sourceUrl.startsWith("http") ? getHighResDownloadUrl(sourceUrl) : sourceUrl;
+        });
+
+        const tmpCv = document.createElement('canvas');
+        let tw = imgEl.naturalWidth, th = imgEl.naturalHeight;
+        if (tw > 800) { th = Math.round((th * 800) / tw); tw = 800; }
+        tmpCv.width = tw; tmpCv.height = th;
+        tmpCv.getContext('2d').drawImage(imgEl, 0, 0, tw, th);
+        const cleanB64 = tmpCv.toDataURL('image/jpeg', 0.85).split(',')[1];
+
+        let bbox = [140, 160, 860, 840];
+        let dims = parseDimensionsFromText(sizeText);
+
+        if (geminiApiKey) {
+          const prompt = `Detect the main handmade/product item in this image and parse the Vietnamese size description: "${sizeText}". Return ONLY valid JSON with keys: "box_2d" (array [ymin, xmin, ymax, xmax] scaled 0 to 1000 around the main object), "height" (string or empty), "width" (string or empty), "length" (string or empty).`;
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: prompt },
+                  { inline_data: { mime_type: "image/jpeg", data: cleanB64 } }
+                ]
+              }],
+              generationConfig: { responseMimeType: "application/json" }
+            })
+          });
+          const data = await resp.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          if (rawText) {
+            const parsed = JSON.parse(rawText);
+            if (Array.isArray(parsed.box_2d) && parsed.box_2d.length === 4) bbox = parsed.box_2d;
+            if (parsed.height || parsed.width || parsed.length) {
+              dims = {
+                height: parsed.height || dims.height,
+                width: parsed.width || dims.width,
+                length: parsed.length || dims.length
+              };
+            }
+          }
+        }
+
+        const ruledDataUrl = drawRulerOverlayOnCanvas(imgEl, bbox, dims);
+        const prodName = document.getElementById('prodName').value.trim();
+
+        if (prodName && googleSheetUrl) {
+          stTxt.innerText = "Đang lưu ảnh thước đo lên Google Drive...";
+          const upRes = await uploadBase64ToDrive(ruledDataUrl, prodName, `Kich_Thuoc_AI_${Date.now()}.jpg`);
+          currentSizeImage = upRes.url;
+          if (upRes.folderUrl) currentFolderUrl = upRes.folderUrl;
+        } else {
+          currentSizeImage = ruledDataUrl;
+        }
+        renderSizePreview();
+        stTxt.innerHTML = `<span class="text-emerald-700"><i class="fa-solid fa-check-circle mr-1"></i> Đã tạo ảnh thước đo kích thước thành công!</span>`;
+        setTimeout(() => st.classList.add('hidden'), 2500);
+      } catch (err) {
+        st.classList.add('hidden');
+        alert("Lỗi AI tạo thước đo: " + err.message);
+      } finally {
+        btn.disabled = false; btn.classList.remove('opacity-60');
+      }
+    }
+
+    function viewProductSizeImage(idx) {
+      const p = products[idx];
+      if (!p || !p.sizeImage) return;
+      const sku = p.sku || `TL-${String(idx + 1).padStart(3, '0')}`;
+      setupViewerGallery([p.sizeImage], `${sku}_${p.name}_KichThuoc`, `Kích Thước: ${p.name} ${p.sizeText ? '(' + p.sizeText + ')' : ''}`, "hover:border-cyan-500");
+    }
+
     async function handleFormulaImagesUpload(e) {
       const files = Array.from(e.target.files); if (!files.length) return;
       const prodName = document.getElementById('prodName').value.trim(), editIdx = document.getElementById('editIndex').value;
@@ -2394,11 +2694,10 @@ let draggedProdImgIdx = null;
       const nextSku = getNextFixedSku(products);
       document.getElementById('editIndex').value = ""; document.getElementById('oldProdName').value = ""; document.getElementById('prodSku').value = nextSku;
       document.getElementById('productForm').reset();
-      currentImages = []; currentVideos = []; currentFormulaImages = []; currentFolderUrl = ""; deletedDriveUrls = [];
-      renderImagePreviews(); renderVideoPreviews(); renderFormulaPreview(); validateProductNameDuplicate();
+      currentImages = []; currentVideos = []; currentFormulaImages = []; currentSizeImage = ""; currentSizeBase64ForAi = ""; currentFolderUrl = ""; deletedDriveUrls = [];
+      renderImagePreviews(); renderVideoPreviews(); renderFormulaPreview(); renderSizePreview(); validateProductNameDuplicate();
       document.getElementById('modalTitle').innerText = "Thêm Sản Phẩm Mới"; document.getElementById('modalSkuDisplay').innerText = `Mã SKU cố định mới: ${nextSku}`;
       document.getElementById('prodSoldQty').value = "0"; document.getElementById('prodStockQty').value = "0"; document.getElementById('prodStatus').value = "Chờ xác nhận";
-      document.getElementById('prodTaxRate').value = "0"; document.getElementById('prodPlatformFee').value = "0"; document.getElementById('prodOtherFee').value = "0";
       document.getElementById('productModal').classList.remove('hidden'); document.getElementById('productModal').classList.add('flex');
     }
     function closeModal() { document.getElementById('productModal').classList.add('hidden'); document.getElementById('productModal').classList.remove('flex'); }
@@ -2409,11 +2708,11 @@ let draggedProdImgIdx = null;
       document.getElementById('editIndex').value = idx; document.getElementById('oldProdName').value = p.name; document.getElementById('prodSku').value = sku;
       document.getElementById('prodName').value = p.name; document.getElementById('prodCategory').value = p.category || "";
       document.getElementById('prodSpecs').value = p.specs || ""; document.getElementById('prodPros').value = p.pros || ""; document.getElementById('prodCons').value = p.cons || "";
+      document.getElementById('prodSizeText').value = p.sizeText || "";
       document.getElementById('prodSoldQty').value = p.soldQty; document.getElementById('prodStockQty').value = p.stockQty;
-      document.getElementById('prodCost').value = p.cost; document.getElementById('prodPrice').value = p.price; document.getElementById('prodTaxRate').value = p.taxRate || 0;
-      document.getElementById('prodPlatformFee').value = p.platformFee || 0; document.getElementById('prodOtherFee').value = p.otherFee || 0; document.getElementById('prodStatus').value = p.status;
-      currentImages = [...(p.images || [])]; currentVideos = [...(p.videos || [])]; currentFormulaImages = [...(p.formulaImages || [])]; currentFolderUrl = p.driveFolderUrl || ""; deletedDriveUrls = [];
-      renderImagePreviews(); renderVideoPreviews(); renderFormulaPreview(); validateProductNameDuplicate();
+      document.getElementById('prodPrice').value = p.price; document.getElementById('prodStatus').value = p.status;
+      currentImages = [...(p.images || [])]; currentVideos = [...(p.videos || [])]; currentFormulaImages = [...(p.formulaImages || [])]; currentSizeImage = p.sizeImage || ""; currentSizeBase64ForAi = ""; currentFolderUrl = p.driveFolderUrl || ""; deletedDriveUrls = [];
+      renderImagePreviews(); renderVideoPreviews(); renderFormulaPreview(); renderSizePreview(); validateProductNameDuplicate();
       document.getElementById('modalTitle').innerText = `Chỉnh Sửa: ${p.name}`; document.getElementById('modalSkuDisplay').innerText = `Mã SKU cố định: ${sku}`;
       document.getElementById('productModal').classList.remove('hidden'); document.getElementById('productModal').classList.add('flex');
     }
@@ -2430,14 +2729,16 @@ let draggedProdImgIdx = null;
         seller: existingProd ? (existingProd.seller || "") : "",
         specs: document.getElementById('prodSpecs').value.trim(), pros: document.getElementById('prodPros').value.trim(), cons: document.getElementById('prodCons').value.trim(),
         formulaImages: currentFormulaImages,
+        sizeImage: currentSizeImage,
+        sizeText: document.getElementById('prodSizeText').value.trim(),
         driveFolderUrl: currentFolderUrl, images: currentImages, videos: currentVideos,
         receiptImages: existingProd ? (existingProd.receiptImages || []) : [],
         receiptImage: existingProd ? (existingProd.receiptImage || "") : "",
         soldQty: parseInt(document.getElementById('prodSoldQty').value) || 0, stockQty: parseInt(document.getElementById('prodStockQty').value) || 0,
         platform: existingProd ? (existingProd.platform || "Trực tiếp") : "Trực tiếp",
-        cost: parseFloat(document.getElementById('prodCost').value) || 0, price: parseFloat(document.getElementById('prodPrice').value) || 0,
-        taxRate: parseFloat(document.getElementById('prodTaxRate').value) || 0, platformFee: parseFloat(document.getElementById('prodPlatformFee').value) || 0,
-        otherFee: parseFloat(document.getElementById('prodOtherFee').value) || 0, status: document.getElementById('prodStatus').value
+        cost: 0, price: parseFloat(document.getElementById('prodPrice').value) || 0,
+        taxRate: 0, platformFee: 0,
+        otherFee: 0, status: document.getElementById('prodStatus').value
       };
       let targetIdx = 0;
       if (editIdx !== "") { targetIdx = parseInt(editIdx); products[targetIdx] = itemData; } else { products.unshift(itemData); targetIdx = 0; }
