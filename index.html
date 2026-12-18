@@ -658,11 +658,6 @@
           <input type="url" id="gsheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-emerald-500 outline-none">
           <p class="text-[10px] text-slate-500 mt-1">* Tự tạo 4 thư mục: <b>Backup</b>, <b>Sản phẩm</b>, <b>Anh_Lo_Hang</b> và <b>Chi_Tieu</b>.</p>
         </div>
-        <div class="pt-2 border-t border-slate-100">
-          <label class="block font-semibold text-cyan-800 mb-1"><i class="fa-solid fa-wand-magic-sparkles text-cyan-600 mr-1"></i> Gemini AI API Key (Tạo thước đo kích thước tự động):</label>
-          <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..." class="w-full px-3 py-2 border border-cyan-300 rounded-lg text-xs focus:ring-1 focus:ring-cyan-500 outline-none">
-          <p class="text-[10px] text-slate-500 mt-1">* Lấy miễn phí tại <b>aistudio.google.com</b> để AI tự nhận diện khung sản phẩm và vẽ đường thước đo Dài / Rộng / Cao.</p>
-        </div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
           <button type="button" onclick="pushToGoogleSheet(true)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-semibold transition"><i class="fa-solid fa-cloud-arrow-up text-blue-600 mr-1"></i> Đẩy ngay lên Sheet</button>
           <div class="flex gap-2">
@@ -719,29 +714,6 @@
           <input type="file" id="prodImagesInput" multiple accept="image/*" onchange="handleMultipleImages(event)" class="text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer w-full">
           <p id="compressStatus" class="text-[10px] text-blue-600 font-semibold hidden mt-1"><i class="fa-solid fa-cloud-arrow-up fa-bounce"></i> Đang tải ảnh vào thư mục sản phẩm trên Drive...</p>
           <div id="previewImagesContainer" class="flex flex-wrap gap-2.5 mt-2 min-h-[64px] p-2.5 bg-slate-50 rounded-lg border border-dashed border-slate-200 items-center"><span class="text-[10px] text-slate-400 italic mx-auto">Chưa chọn ảnh nào</span></div>
-        </div>
-
-        <!-- KHỐI KÍCH THƯỚC SẢN PHẨM (TỐI ĐA 1 HÌNH - TÍCH HỢP AI VẼ THƯỚC ĐO) -->
-        <div class="p-2.5 bg-cyan-50/70 rounded-xl border border-cyan-300/80 space-y-2">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <label class="block text-xs font-bold text-cyan-950"><i class="fa-solid fa-ruler-combined text-cyan-600 mr-1"></i> Kích thước sản phẩm (Tối đa 1 hình - Tích hợp AI)</label>
-            <span id="sizeImgCountText" class="text-[10px] font-bold text-cyan-700">0/1 ảnh</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div>
-              <input type="file" id="prodSizeImageInput" accept="image/*" onchange="handleSizeImageUpload(event)" class="text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-cyan-600 file:text-white hover:file:bg-cyan-700 cursor-pointer w-full">
-            </div>
-            <div class="flex items-center gap-1.5">
-              <input type="text" id="prodSizeText" placeholder="Nhập kích thước (VD: Cao 10cm, Ngang 5cm)..." class="flex-1 px-2.5 py-1 border border-cyan-300 rounded-lg text-xs bg-white outline-none focus:ring-1 focus:ring-cyan-500 font-semibold">
-              <button type="button" id="btnAiDrawRuler" onclick="generateAiSizeRulerImage()" class="px-2.5 py-1 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-lg text-[11px] font-bold shadow-sm shrink-0 flex items-center gap-1" title="AI tự động nhận diện vật thể trên ảnh và vẽ đường thước đo">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> AI Tạo Thước
-              </button>
-            </div>
-          </div>
-          <p id="sizeUploadStatus" class="text-[10px] text-cyan-700 font-semibold hidden"><i class="fa-solid fa-spinner fa-spin mr-1"></i> <span id="sizeUploadStatusText">Đang xử lý ảnh kích thước...</span></p>
-          <div id="previewSizeContainer" class="flex items-center justify-center min-h-[76px] p-2 bg-white rounded-lg border border-dashed border-cyan-300">
-            <span class="text-[10px] text-slate-400 italic">Chưa có ảnh kích thước (Tải 1 ảnh SP + nhập Dài/Rộng/Cao rồi bấm AI Tạo Thước)</span>
-          </div>
         </div>
 
         <div class="p-2.5 bg-purple-50/60 rounded-xl border border-purple-200/80 space-y-2">
@@ -960,7 +932,7 @@
     const MASTER_PIN = "1216";
     const ADMIN_PIN = "121620";
     let products = [], batchGalleries = [], catalogFolders = [], expenses = [];
-    let currentImages = [], currentVideos = [], currentFormulaImages = [], currentSizeImage = "", currentFolderUrl = "";
+    let currentImages = [], currentVideos = [], currentFormulaImages = [], currentFolderUrl = "";
     let currentBatchImages = [], currentBatchOriginalImages = [], currentBatchFolderUrl = "";
     let deletedDriveUrls = [], currentTabFilter = 'ALL', currentView = 'management', activeConsultProduct = null;
     const ITEMS_PER_PAGE = 30;
@@ -2287,334 +2259,6 @@
     }
     function readFileAsDataUrl(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); }); }
 
-    let currentSizeBase64ForAi = "";
-
-    function renderSizePreview() {
-      const box = document.getElementById('previewSizeContainer');
-      const cnt = document.getElementById('sizeImgCountText');
-      if (cnt) cnt.innerText = currentSizeImage ? "1/1 ảnh" : "0/1 ảnh";
-      if (!box) return;
-      if (!currentSizeImage) {
-        box.innerHTML = `<span class="text-[10px] text-slate-400 italic">Chưa có ảnh kích thước (Tải 1 ảnh SP + nhập Dài/Rộng/Cao rồi bấm AI Tạo Thước)</span>`;
-        return;
-      }
-      box.innerHTML = `
-        <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden border-2 border-cyan-400 shadow-sm bg-slate-100">
-          <img src="${getOptimizedThumbUrl(currentSizeImage, 320)}" class="w-full h-full object-cover">
-          <span class="absolute bottom-0.5 left-0.5 bg-cyan-600/90 text-white text-[8px] font-bold px-1.5 rounded">${currentSizeImage.startsWith('http') ? 'Drive' : 'Ảnh đo'}</span>
-          <button type="button" onclick="removeSizeImage()" class="absolute top-1 right-1 bg-rose-600 hover:bg-rose-700 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] shadow-sm" title="Xóa ảnh kích thước">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>`;
-    }
-
-    function removeSizeImage() {
-      if (currentSizeImage && currentSizeImage.startsWith("http")) deletedDriveUrls.push(currentSizeImage);
-      currentSizeImage = "";
-      currentSizeBase64ForAi = "";
-      renderSizePreview();
-    }
-
-    async function handleSizeImageUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const prodName = document.getElementById('prodName').value.trim();
-      const st = document.getElementById('sizeUploadStatus');
-      const stTxt = document.getElementById('sizeUploadStatusText');
-      st.classList.remove('hidden');
-      stTxt.innerText = "Đang tải ảnh kích thước...";
-      try {
-        const b64 = await compressImage(file, 1200, 0.88);
-        currentSizeBase64ForAi = b64;
-        if (currentSizeImage && currentSizeImage.startsWith("http")) deletedDriveUrls.push(currentSizeImage);
-        if (prodName && googleSheetUrl) {
-          const res = await uploadBase64ToDrive(b64, prodName, `Kich_Thuoc_${Date.now()}.jpg`);
-          currentSizeImage = res.url;
-          if (res.folderUrl) currentFolderUrl = res.folderUrl;
-        } else {
-          currentSizeImage = b64;
-        }
-      } finally {
-        st.classList.add('hidden');
-        renderSizePreview();
-        e.target.value = '';
-      }
-    }
-
-    function parseDimensionsFromText(text) {
-      const s = String(text || "");
-      let height = "", width = "", length = "";
-      const mH = s.match(/(?:cao|chiều\s*cao|c|height|h)\s*[:=]?\s*([0-9.,]+\s*(?:cm|mm|m)?)/i);
-      const mW = s.match(/(?:rộng|chiều\s*rộng|ngang|bề\s*ngang|chiều\s*ngang|r|width|w)\s*[:=]?\s*([0-9.,]+\s*(?:cm|mm|m)?)/i);
-      const mL = s.match(/(?:dài|chiều\s*dài|d|length|l)\s*[:=]?\s*([0-9.,]+\s*(?:cm|mm|m)?)/i);
-      if (mH) height = mH[1].trim();
-      if (mW) width = mW[1].trim();
-      if (mL) length = mL[1].trim();
-      if (!height && !width && !length && s.trim()) {
-        const parts = s.split(/[xX×*]/).map(x => x.trim()).filter(Boolean);
-        if (parts.length >= 2) { height = parts[0]; width = parts[1]; if (parts[2]) length = parts[2]; }
-        else { height = s.trim(); }
-      }
-      return { height, width, length };
-    }
-
-    function drawRulerOverlayOnCanvas(imgEl, box, dims) {
-      const cv = document.createElement('canvas');
-      let w = imgEl.naturalWidth || imgEl.width, h = imgEl.naturalHeight || imgEl.height;
-      if (w > 1200) { h = Math.round((h * 1200) / w); w = 1200; }
-      cv.width = w; cv.height = h;
-      const ctx = cv.getContext('2d');
-      ctx.drawImage(imgEl, 0, 0, w, h);
-
-      const x1 = Math.round((box[1] / 1000) * w);
-      const y1 = Math.round((box[0] / 1000) * h);
-      const x2 = Math.round((box[3] / 1000) * w);
-      const y2 = Math.round((box[2] / 1000) * h);
-
-      const scale = Math.max(1, w / 800);
-      const fs = Math.round(20 * scale);
-
-      function drawRealisticRuler(rx, ry, rw, rh, isVertical, label, accentColor) {
-        if (!label) return;
-        ctx.save();
-
-        // Đổ bóng nhẹ cho thanh thước nổi bật trên mọi nền ảnh
-        ctx.shadowColor = "rgba(15, 23, 42, 0.35)";
-        ctx.shadowBlur = Math.round(6 * scale);
-        ctx.shadowOffsetX = Math.round(2 * scale);
-        ctx.shadowOffsetY = Math.round(2 * scale);
-
-        // Thân thước kẻ màu vàng gỗ/nhựa kỹ thuật
-        ctx.fillStyle = "rgba(254, 240, 138, 0.95)";
-        ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(rx, ry, rw, rh, 4 * scale);
-        else ctx.rect(rx, ry, rw, rh);
-        ctx.fill();
-
-        // Viền thước kẻ
-        ctx.shadowColor = "transparent";
-        ctx.strokeStyle = "#92400e";
-        ctx.lineWidth = Math.max(1.5, 1.8 * scale);
-        ctx.stroke();
-
-        // Vạch chia độ mm / 0.5cm / 1cm như thước kẻ thật
-        const step = Math.max(5, Math.round(7 * scale));
-        ctx.strokeStyle = "#451a03";
-        if (isVertical) {
-          const totalTicks = Math.floor(rh / step);
-          for (let i = 1; i < totalTicks; i++) {
-            const ty = ry + i * step;
-            let tickLen = rw * 0.28;
-            ctx.lineWidth = Math.max(1, 1 * scale);
-            if (i % 10 === 0) {
-              tickLen = rw * 0.62;
-              ctx.lineWidth = Math.max(1.5, 1.8 * scale);
-            } else if (i % 5 === 0) {
-              tickLen = rw * 0.45;
-              ctx.lineWidth = Math.max(1.2, 1.4 * scale);
-            }
-            ctx.beginPath();
-            ctx.moveTo(rx, ty);
-            ctx.lineTo(rx + tickLen, ty);
-            ctx.stroke();
-          }
-        } else {
-          const totalTicks = Math.floor(rw / step);
-          for (let i = 1; i < totalTicks; i++) {
-            const tx = rx + i * step;
-            let tickLen = rh * 0.28;
-            ctx.lineWidth = Math.max(1, 1 * scale);
-            if (i % 10 === 0) {
-              tickLen = rh * 0.62;
-              ctx.lineWidth = Math.max(1.5, 1.8 * scale);
-            } else if (i % 5 === 0) {
-              tickLen = rh * 0.45;
-              ctx.lineWidth = Math.max(1.2, 1.4 * scale);
-            }
-            ctx.beginPath();
-            ctx.moveTo(tx, ry);
-            ctx.lineTo(tx, ry + tickLen);
-            ctx.stroke();
-          }
-        }
-
-        // Đường gióng nét đứt nối từ mép sản phẩm tới 2 đầu thước
-        ctx.save();
-        ctx.setLineDash([4 * scale, 4 * scale]);
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
-        ctx.lineWidth = Math.max(1.5, 1.5 * scale);
-        ctx.beginPath();
-        if (isVertical) {
-          ctx.moveTo(x2, y1); ctx.lineTo(rx, y1);
-          ctx.moveTo(x2, y2); ctx.lineTo(rx, y2);
-        } else {
-          ctx.moveTo(x1, y2); ctx.lineTo(x1, ry);
-          ctx.moveTo(x2, y2); ctx.lineTo(x2, ry);
-        }
-        ctx.stroke();
-        ctx.restore();
-
-        // Nhãn số đo đặt gọn cạnh thanh thước
-        ctx.font = `bold ${fs}px sans-serif`;
-        const padX = Math.round(10 * scale);
-        const tw = ctx.measureText(label).width + padX * 2;
-        const th = fs + Math.round(10 * scale);
-        let bx = rx + rw / 2 - tw / 2;
-        let by = ry + rh / 2 - th / 2;
-
-        if (isVertical) {
-          bx = rx + rw + 8 * scale;
-          if (bx + tw > w - 6) bx = Math.max(6, rx - tw - 8 * scale);
-        } else {
-          by = ry + rh + 8 * scale;
-          if (by + th > h - 6) by = Math.max(6, ry - th - 8 * scale);
-          bx = Math.min(Math.max(6, bx), w - tw - 6);
-        }
-
-        ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
-        ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(bx, by, tw, th, 7 * scale);
-        else ctx.rect(bx, by, tw, th);
-        ctx.fill();
-        ctx.strokeStyle = accentColor;
-        ctx.lineWidth = Math.max(2, 2 * scale);
-        ctx.stroke();
-
-        ctx.fillStyle = "#ffffff";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(label, bx + tw / 2, by + th / 2);
-
-        ctx.restore();
-      }
-
-      const rulerThick = Math.round(22 * scale);
-      const gap = Math.round(10 * scale);
-
-      // 1. Thước dọc (Chiều Cao) nằm bên phải sản phẩm
-      if (dims.height) {
-        const rx = Math.min(w - rulerThick - 8 * scale, x2 + gap);
-        const rh = Math.max(30 * scale, y2 - y1);
-        drawRealisticRuler(rx, y1, rulerThick, rh, true, `Cao: ${dims.height}`, "#38bdf8");
-      }
-
-      // 2. Thước ngang (Chiều Ngang / Rộng) nằm phía dưới sản phẩm
-      const horizVal = dims.width || (!dims.width && dims.length ? dims.length : "");
-      const horizPrefix = dims.width ? "Ngang" : "Dài";
-      if (horizVal) {
-        const ry = Math.min(h - rulerThick - 8 * scale, y2 + gap);
-        const rw = Math.max(30 * scale, x2 - x1);
-        drawRealisticRuler(x1, ry, rw, rulerThick, false, `${horizPrefix}: ${horizVal}`, "#fbbf24");
-      }
-
-      // 3. Nếu có cả 3 thông số (Cao + Ngang + Dài), vẽ thêm thước Dài phía trên sản phẩm
-      if (dims.width && dims.length) {
-        const ty = Math.max(8 * scale, y1 - rulerThick - gap);
-        const rw = Math.max(30 * scale, x2 - x1);
-        drawRealisticRuler(x1, ty, rw, rulerThick, false, `Dài: ${dims.length}`, "#34d399");
-      }
-
-      return cv.toDataURL('image/jpeg', 0.92);
-    }
-
-    async function generateAiSizeRulerImage() {
-      const sizeText = document.getElementById('prodSizeText').value.trim();
-      if (!sizeText) {
-        alert("Vui lòng nhập mô tả kích thước (VD: Cao 10cm, Ngang 5cm) trước khi bấm AI Tạo Thước!");
-        document.getElementById('prodSizeText').focus();
-        return;
-      }
-      const sourceUrl = currentSizeBase64ForAi || currentSizeImage || (currentImages[0] || "");
-      if (!sourceUrl) {
-        alert("Vui lòng chọn 1 ảnh sản phẩm vào ô Kích thước sản phẩm trước!");
-        return;
-      }
-
-      const btn = document.getElementById('btnAiDrawRuler');
-      const st = document.getElementById('sizeUploadStatus');
-      const stTxt = document.getElementById('sizeUploadStatusText');
-      btn.disabled = true; btn.classList.add('opacity-60');
-      st.classList.remove('hidden');
-      stTxt.innerText = "AI đang phân tích khung sản phẩm và vẽ thước kẻ đo...";
-
-      try {
-        const imgEl = await new Promise((resolve, reject) => {
-          const im = new Image();
-          im.crossOrigin = "anonymous";
-          im.onload = () => resolve(im);
-          im.onerror = () => reject(new Error("Không thể tải ảnh để vẽ thước đo. Hãy tải ảnh trực tiếp từ máy lên ô Kích thước!"));
-          im.src = sourceUrl.startsWith("http") ? getHighResDownloadUrl(sourceUrl) : sourceUrl;
-        });
-
-        const tmpCv = document.createElement('canvas');
-        let tw = imgEl.naturalWidth, th = imgEl.naturalHeight;
-        if (tw > 800) { th = Math.round((th * 800) / tw); tw = 800; }
-        tmpCv.width = tw; tmpCv.height = th;
-        tmpCv.getContext('2d').drawImage(imgEl, 0, 0, tw, th);
-        const cleanB64 = tmpCv.toDataURL('image/jpeg', 0.85).split(',')[1];
-
-        let bbox = [140, 160, 860, 840];
-        let dims = parseDimensionsFromText(sizeText);
-
-        if (geminiApiKey) {
-          const prompt = `Detect the main handmade/product item in this image and parse the Vietnamese size description: "${sizeText}". Note: in Vietnamese "ngang" or "rộng" both mean horizontal width ("width"). Return ONLY valid JSON with keys: "box_2d" (array [ymin, xmin, ymax, xmax] scaled 0 to 1000 around the main object), "height" (string or empty), "width" (string or empty), "length" (string or empty).`;
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{
-                parts: [
-                  { text: prompt },
-                  { inline_data: { mime_type: "image/jpeg", data: cleanB64 } }
-                ]
-              }],
-              generationConfig: { responseMimeType: "application/json" }
-            })
-          });
-          const data = await resp.json();
-          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-          if (rawText) {
-            const parsed = JSON.parse(rawText);
-            if (Array.isArray(parsed.box_2d) && parsed.box_2d.length === 4) bbox = parsed.box_2d;
-            if (parsed.height || parsed.width || parsed.length) {
-              dims = {
-                height: parsed.height || dims.height,
-                width: parsed.width || dims.width,
-                length: parsed.length || dims.length
-              };
-            }
-          }
-        }
-
-        const ruledDataUrl = drawRulerOverlayOnCanvas(imgEl, bbox, dims);
-        const prodName = document.getElementById('prodName').value.trim();
-
-        if (prodName && googleSheetUrl) {
-          stTxt.innerText = "Đang lưu ảnh thước đo lên Google Drive...";
-          const upRes = await uploadBase64ToDrive(ruledDataUrl, prodName, `Kich_Thuoc_AI_${Date.now()}.jpg`);
-          currentSizeImage = upRes.url;
-          if (upRes.folderUrl) currentFolderUrl = upRes.folderUrl;
-        } else {
-          currentSizeImage = ruledDataUrl;
-        }
-        renderSizePreview();
-        stTxt.innerHTML = `<span class="text-emerald-700"><i class="fa-solid fa-check-circle mr-1"></i> Đã tạo ảnh thước đo kích thước thành công!</span>`;
-        setTimeout(() => st.classList.add('hidden'), 2500);
-      } catch (err) {
-        st.classList.add('hidden');
-        alert("Lỗi AI tạo thước đo: " + err.message);
-      } finally {
-        btn.disabled = false; btn.classList.remove('opacity-60');
-      }
-    }
-
-    function viewProductSizeImage(idx) {
-      const p = products[idx];
-      if (!p || !p.sizeImage) return;
-      const sku = p.sku || `TL-${String(idx + 1).padStart(3, '0')}`;
-      setupViewerGallery([p.sizeImage], `${sku}_${p.name}_KichThuoc`, `Kích Thước: ${p.name} ${p.sizeText ? '(' + p.sizeText + ')' : ''}`, "hover:border-cyan-500");
-    }
-
     async function handleFormulaImagesUpload(e) {
       const files = Array.from(e.target.files); if (!files.length) return;
       const prodName = document.getElementById('prodName').value.trim(), editIdx = document.getElementById('editIndex').value;
@@ -2818,8 +2462,8 @@ let draggedProdImgIdx = null;
       const nextSku = getNextFixedSku(products);
       document.getElementById('editIndex').value = ""; document.getElementById('oldProdName').value = ""; document.getElementById('prodSku').value = nextSku;
       document.getElementById('productForm').reset();
-      currentImages = []; currentVideos = []; currentFormulaImages = []; currentSizeImage = ""; currentSizeBase64ForAi = ""; currentFolderUrl = ""; deletedDriveUrls = [];
-      renderImagePreviews(); renderVideoPreviews(); renderFormulaPreview(); renderSizePreview(); validateProductNameDuplicate();
+      currentImages = []; currentVideos = []; currentFormulaImages = []; currentFolderUrl = ""; deletedDriveUrls = [];
+      renderImagePreviews(); renderVideoPreviews(); renderFormulaPreview(); validateProductNameDuplicate();
       document.getElementById('modalTitle').innerText = "Thêm Sản Phẩm Mới"; document.getElementById('modalSkuDisplay').innerText = `Mã SKU cố định mới: ${nextSku}`;
       document.getElementById('prodSoldQty').value = "0"; document.getElementById('prodStockQty').value = "0"; document.getElementById('prodStatus').value = "Chờ xác nhận";
       document.getElementById('productModal').classList.remove('hidden'); document.getElementById('productModal').classList.add('flex');
@@ -2833,11 +2477,10 @@ let draggedProdImgIdx = null;
       document.getElementById('editIndex').value = idx; document.getElementById('oldProdName').value = p.name; document.getElementById('prodSku').value = sku;
       document.getElementById('prodName').value = p.name; document.getElementById('prodCategory').value = p.category || "";
       document.getElementById('prodSpecs').value = p.specs || "";
-      document.getElementById('prodSizeText').value = p.sizeText || "";
       document.getElementById('prodSoldQty').value = p.soldQty; document.getElementById('prodStockQty').value = p.stockQty;
       document.getElementById('prodPrice').value = p.price; document.getElementById('prodStatus').value = p.status;
-      currentImages = [...(p.images || [])]; currentVideos = [...(p.videos || [])]; currentFormulaImages = [...(p.formulaImages || [])]; currentSizeImage = p.sizeImage || ""; currentSizeBase64ForAi = ""; currentFolderUrl = p.driveFolderUrl || ""; deletedDriveUrls = [];
-      renderImagePreviews(); renderVideoPreviews(); renderFormulaPreview(); renderSizePreview(); validateProductNameDuplicate();
+      currentImages = [...(p.images || [])]; currentVideos = [...(p.videos || [])]; currentFormulaImages = [...(p.formulaImages || [])]; currentFolderUrl = p.driveFolderUrl || ""; deletedDriveUrls = [];
+      renderImagePreviews(); renderVideoPreviews(); renderFormulaPreview(); validateProductNameDuplicate();
       document.getElementById('modalTitle').innerText = `Chỉnh Sửa: ${p.name}`; document.getElementById('modalSkuDisplay').innerText = `Mã SKU cố định: ${sku}`;
       document.getElementById('productModal').classList.remove('hidden'); document.getElementById('productModal').classList.add('flex');
       setTimeout(() => { const f = document.getElementById('productForm'); if (f) f.scrollTop = 0; }, 0);
@@ -2855,8 +2498,6 @@ let draggedProdImgIdx = null;
         seller: existingProd ? (existingProd.seller || "") : "",
         specs: document.getElementById('prodSpecs').value.trim(), pros: existingProd ? (existingProd.pros || "") : "", cons: existingProd ? (existingProd.cons || "") : "",
         formulaImages: currentFormulaImages,
-        sizeImage: currentSizeImage,
-        sizeText: document.getElementById('prodSizeText').value.trim(),
         driveFolderUrl: currentFolderUrl, images: currentImages, videos: currentVideos,
         receiptImages: existingProd ? (existingProd.receiptImages || []) : [],
         receiptImage: existingProd ? (existingProd.receiptImage || "") : "",
