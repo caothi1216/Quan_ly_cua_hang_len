@@ -227,15 +227,13 @@
                 <div class="min-w-0"><span class="text-[8px] sm:text-[10px] font-bold text-slate-400 uppercase block truncate">Phí & Vốn</span><h3 id="stat-total-fees" class="text-xs sm:text-base font-black text-rose-600 leading-none mt-0.5 truncate">0 ₫</h3><p class="text-[8px] sm:text-[10px] text-slate-400 truncate mt-0.5">Vốn, sàn, thuế</p></div>
                 <div class="hidden sm:flex w-7 h-7 rounded-lg bg-rose-50 text-rose-600 items-center justify-center text-xs shrink-0"><i class="fa-solid fa-receipt"></i></div>
               </div>
-              <div onclick="openSellerProfitModal()" class="bg-white px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between gap-1.5 cursor-pointer hover:border-blue-400 hover:shadow-md transition min-w-0" title="Bấm để xem bảng chi tiết lợi nhuận từng người bán">
-                <div class="min-w-0 shrink-0">
+              <div class="bg-white px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between min-w-0">
+                <div class="min-w-0">
                   <span class="text-[8px] sm:text-[10px] font-bold text-slate-400 uppercase block truncate">LN Ròng</span>
                   <h3 id="stat-net-profit" class="text-xs sm:text-base font-black text-blue-600 leading-none mt-0.5 truncate">0 ₫</h3>
-                  <p class="text-[8px] sm:text-[10px] text-slate-400 truncate mt-0.5">SL đã bán <i class="fa-solid fa-up-right-from-square text-[8px] text-blue-400 ml-0.5"></i></p>
+                  <p class="text-[8px] sm:text-[10px] text-slate-400 truncate mt-0.5">SL đã bán</p>
                 </div>
-                <div id="stat-seller-net-list" class="flex-1 min-w-0 border-l border-slate-200 pl-2 max-h-11 overflow-y-auto no-scrollbar space-y-0.5 text-right">
-                  <span class="text-[9px] text-slate-400 italic">Chưa có</span>
-                </div>
+                <div class="hidden sm:flex w-7 h-7 rounded-lg bg-blue-50 text-blue-600 items-center justify-center text-xs shrink-0"><i class="fa-solid fa-wallet"></i></div>
               </div>
               <div class="col-span-2 lg:col-span-1 bg-white px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between min-w-0">
                 <div class="min-w-0"><span class="text-[8px] sm:text-[10px] font-bold text-slate-400 uppercase block truncate">Tổng Lợi Nhuận</span><h3 id="stat-total-profit" class="text-xs sm:text-base font-black text-indigo-600 leading-none mt-0.5 truncate">0 ₫</h3><p class="text-[8px] sm:text-[10px] text-slate-400 truncate mt-0.5">Cả bán & tồn</p></div>
@@ -296,7 +294,6 @@
                 <th class="px-2 py-2.5 text-center w-14 bg-slate-100">Đã Bán</th>
                 <th class="px-2 py-2.5 text-center w-14 bg-slate-100">Tồn Kho</th>
                 <th class="px-2 py-2.5 text-right bg-slate-100">Giá Bán</th>
-                <th class="px-2 py-2.5 text-right bg-slate-100">LN Đơn Vị</th>
                 <th class="px-2 py-2.5 text-center bg-slate-100">Trạng Thái</th>
                 <th class="px-2 py-2.5 text-center bg-slate-100">Thao Tác</th>
               </tr>
@@ -720,24 +717,11 @@
           <input type="text" id="prodCategory" list="categorySuggestions" placeholder="VD: Len_Milk_Cotton, Phu_Kien_Moc..." class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
           <datalist id="categorySuggestions"></datalist>
         </div>
-        <div class="p-2.5 bg-amber-50/70 rounded-xl border border-amber-300/80 space-y-2">
-          <div class="flex items-center justify-between">
-            <label class="block text-xs font-bold text-amber-950"><i class="fa-solid fa-lock text-amber-600 mr-1"></i> Hình ảnh công thức (Tối đa 5 ảnh - Bảo mật PIN 121620)</label>
-            <span id="formulaImgCountText" class="text-[10px] font-bold text-amber-700">0/5 ảnh</span>
-          </div>
-          <input type="file" id="prodFormulaInput" multiple accept="image/*" onchange="handleFormulaImagesUpload(event)" class="text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-amber-600 file:text-white hover:file:bg-amber-700 cursor-pointer w-full">
-          <p id="formulaUploadStatus" class="text-[10px] text-amber-700 font-semibold hidden"><i class="fa-solid fa-cloud-arrow-up fa-bounce mr-1"></i> Đang tải ảnh công thức vào thư mục sản phẩm trên Drive...</p>
-          <div id="previewFormulaContainer" class="flex flex-wrap gap-2.5 min-h-[60px] p-2.5 bg-white rounded-lg border border-dashed border-amber-300 items-center">
-            <span class="text-[10px] text-slate-400 italic mx-auto">Chưa chọn ảnh công thức nào</span>
-          </div>
-        </div>
-        <div class="p-2.5 bg-indigo-50/50 rounded-xl border border-indigo-200/80 space-y-2">
-          <span class="block text-xs font-bold text-indigo-950"><i class="fa-solid fa-align-left text-blue-600 mr-1"></i> Mô tả sản phẩm (Tự tạo file Word trong thư mục SP)</span>
-          <div><label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Mô tả chi tiết</label><textarea id="prodSpecs" rows="2" placeholder="VD: Sợi 2.5mm, nặng 50g, màu kem, kim móc 3.0mm..." class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs bg-white focus:ring-1 focus:ring-indigo-500 outline-none"></textarea></div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div><label class="block text-[11px] font-semibold text-emerald-700 mb-0.5">Ưu điểm</label><textarea id="prodPros" rows="2" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs bg-white focus:ring-1 focus:ring-emerald-500 outline-none"></textarea></div>
-            <div><label class="block text-[11px] font-semibold text-amber-700 mb-0.5">Nhược điểm / Lưu ý</label><textarea id="prodCons" rows="2" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs bg-white focus:ring-1 focus:ring-amber-500 outline-none"></textarea></div>
-          </div>
+        <div>
+          <div class="flex items-center justify-between mb-1"><label class="block text-xs font-semibold text-slate-700"><i class="fa-regular fa-images text-blue-600 mr-1"></i> Hình ảnh sản phẩm (Tối đa 5 ảnh - Lưu Drive)</label><span id="imgCountText" class="text-[10px] text-blue-600 font-semibold">0/20 ảnh</span></div>
+          <input type="file" id="prodImagesInput" multiple accept="image/*" onchange="handleMultipleImages(event)" class="text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer w-full">
+          <p id="compressStatus" class="text-[10px] text-blue-600 font-semibold hidden mt-1"><i class="fa-solid fa-cloud-arrow-up fa-bounce"></i> Đang tải ảnh vào thư mục sản phẩm trên Drive...</p>
+          <div id="previewImagesContainer" class="flex flex-wrap gap-2.5 mt-2 min-h-[64px] p-2.5 bg-slate-50 rounded-lg border border-dashed border-slate-200 items-center"><span class="text-[10px] text-slate-400 italic mx-auto">Chưa chọn ảnh nào</span></div>
         </div>
 
         <!-- KHỐI KÍCH THƯỚC SẢN PHẨM (TỐI ĐA 1 HÌNH - TÍCH HỢP AI VẼ THƯỚC ĐO) -->
@@ -762,12 +746,7 @@
             <span class="text-[10px] text-slate-400 italic">Chưa có ảnh kích thước (Tải 1 ảnh SP + nhập Dài/Rộng/Cao rồi bấm AI Tạo Thước)</span>
           </div>
         </div>
-        <div>
-          <div class="flex items-center justify-between mb-1"><label class="block text-xs font-semibold text-slate-700"><i class="fa-regular fa-images text-blue-600 mr-1"></i> Hình ảnh sản phẩm (Tối đa 5 ảnh - Lưu Drive)</label><span id="imgCountText" class="text-[10px] text-blue-600 font-semibold">0/20 ảnh</span></div>
-          <input type="file" id="prodImagesInput" multiple accept="image/*" onchange="handleMultipleImages(event)" class="text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer w-full">
-          <p id="compressStatus" class="text-[10px] text-blue-600 font-semibold hidden mt-1"><i class="fa-solid fa-cloud-arrow-up fa-bounce"></i> Đang tải ảnh vào thư mục sản phẩm trên Drive...</p>
-          <div id="previewImagesContainer" class="flex flex-wrap gap-2.5 mt-2 min-h-[64px] p-2.5 bg-slate-50 rounded-lg border border-dashed border-slate-200 items-center"><span class="text-[10px] text-slate-400 italic mx-auto">Chưa chọn ảnh nào</span></div>
-        </div>
+
         <div class="p-2.5 bg-purple-50/60 rounded-xl border border-purple-200/80 space-y-2">
           <div class="flex items-center justify-between"><label class="block text-xs font-bold text-purple-900"><i class="fa-solid fa-video text-purple-600 mr-1"></i> Video sản phẩm (Tối đa 3 video - Lưu vào thư mục SP)</label><span id="videoCountText" class="text-[10px] text-purple-700 font-bold">0/3 video</span></div>
           <input type="file" id="prodVideosInput" multiple accept="video/*" onchange="handleProductVideos(event)" class="text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200 cursor-pointer w-full">
@@ -777,6 +756,23 @@
           </div>
           <p id="videoUploadStatus" class="text-[10px] text-purple-700 font-semibold hidden"><i class="fa-solid fa-cloud-arrow-up fa-bounce mr-1"></i> Đang tải video lên thư mục sản phẩm trên Drive...</p>
           <div id="previewVideosContainer" class="flex flex-wrap gap-2 min-h-[42px] p-2 bg-white rounded-lg border border-dashed border-purple-200 items-center"><span class="text-[10px] text-slate-400 italic mx-auto">Chưa có video nào (Khuyên dùng file ≤ 25MB)</span></div>
+        </div>
+
+        <div class="p-2.5 bg-amber-50/70 rounded-xl border border-amber-300/80 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-bold text-amber-950"><i class="fa-solid fa-lock text-amber-600 mr-1"></i> Hình ảnh công thức (Tối đa 5 ảnh - Bảo mật PIN)</label>
+            <span id="formulaImgCountText" class="text-[10px] font-bold text-amber-700">0/5 ảnh</span>
+          </div>
+          <input type="file" id="prodFormulaInput" multiple accept="image/*" onchange="handleFormulaImagesUpload(event)" class="text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-amber-600 file:text-white hover:file:bg-amber-700 cursor-pointer w-full">
+          <p id="formulaUploadStatus" class="text-[10px] text-amber-700 font-semibold hidden"><i class="fa-solid fa-cloud-arrow-up fa-bounce mr-1"></i> Đang tải ảnh công thức vào thư mục sản phẩm trên Drive...</p>
+          <div id="previewFormulaContainer" class="flex flex-wrap gap-2.5 min-h-[60px] p-2.5 bg-white rounded-lg border border-dashed border-amber-300 items-center">
+            <span class="text-[10px] text-slate-400 italic mx-auto">Chưa chọn ảnh công thức nào</span>
+          </div>
+        </div>
+
+        <div class="p-2.5 bg-indigo-50/50 rounded-xl border border-indigo-200/80 space-y-2">
+          <span class="block text-xs font-bold text-indigo-950"><i class="fa-solid fa-align-left text-blue-600 mr-1"></i> Mô tả sản phẩm (Tự tạo file Word trong thư mục SP)</span>
+          <div><label class="block text-[11px] font-semibold text-slate-700 mb-0.5">Mô tả chi tiết</label><textarea id="prodSpecs" rows="2" placeholder="VD: Sợi 2.5mm, nặng 50g, màu kem, kim móc 3.0mm..." class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs bg-white focus:ring-1 focus:ring-indigo-500 outline-none"></textarea></div>
         </div>
 
         <div class="p-2.5 bg-amber-50/60 rounded-xl border border-amber-200/80 space-y-1.5">
@@ -1619,7 +1615,7 @@
       const netEl = document.getElementById('stat-net-profit');
       netEl.innerText = formatVND(netProfitAfterExp);
       netEl.className = `text-xs sm:text-base font-black ${netProfitAfterExp >= 0 ? 'text-blue-600' : 'text-rose-600'} leading-none mt-0.5 truncate`;
-      renderSellerNetSummaryCard();
+      if (document.getElementById('stat-seller-net-list')) renderSellerNetSummaryCard();
       const totProfEl = document.getElementById('stat-total-profit');
       totProfEl.innerText = formatVND(totalProfitAfterExp);
       totProfEl.className = `text-xs sm:text-base font-black ${totalProfitAfterExp >= 0 ? 'text-indigo-600' : 'text-rose-600'} leading-none mt-0.5 truncate`;
@@ -1973,7 +1969,7 @@
         const catBadge = p.category && p.category.trim() ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] bg-indigo-50 text-indigo-700 font-semibold border border-indigo-200/80"><i class="fa-solid fa-tag text-[9px]"></i>${escapeHtml(p.category)}</span>` : `<span class="text-[10px] text-slate-300 italic">Chưa phân loại</span>`;
         const formulaHtml = p.formulaImages && p.formulaImages.length ? `
           <div class="flex flex-col items-center gap-1">
-            <button onclick="requireFormulaPin('viewFormula', ${idx})" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold flex items-center gap-1 shadow-xs transition" title="Nhập PIN 121620 để xem ${p.formulaImages.length} ảnh công thức">
+            <button onclick="requireFormulaPin('viewFormula', ${idx})" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold flex items-center gap-1 shadow-xs transition" title="Nhập mã PIN để xem ${p.formulaImages.length} ảnh công thức">
               <i class="fa-solid fa-lock text-[9px] text-amber-600"></i> ${p.formulaImages.length} ảnh CT
             </button>
             <div class="flex items-center gap-1">
@@ -2035,7 +2031,6 @@
         const actionsHtml = `<div class="flex items-center justify-center gap-1 flex-wrap max-w-[110px] mx-auto">
           ${p.driveFolderUrl ? `<a href="${p.driveFolderUrl}" target="_blank" class="p-1.5 bg-yellow-50 hover:bg-yellow-100 text-yellow-700 rounded-lg text-xs" title="Thư mục Drive"><i class="fa-solid fa-folder"></i></a>` : ''}
           <button onclick="openTechSpecModal(${idx})" class="p-1.5 ${hasTech ? 'bg-indigo-50 text-indigo-700 hover:bg-indigo-100' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'} rounded-lg text-xs" title="Mô tả sản phẩm"><i class="fa-solid fa-file-lines"></i></button>
-          <button onclick="generatePdfInvoice(${idx})" class="p-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs" title="Xuất PDF"><i class="fa-solid fa-file-pdf"></i></button>
           ${isEditable ? `<button onclick="editProduct(${idx})" class="p-1.5 bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 rounded-lg text-xs" title="Sửa"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteProduct(${idx})" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-xs" title="Xóa"><i class="fa-solid fa-trash-can"></i></button>` : ''}
         </div>`;
 
@@ -2053,7 +2048,6 @@
           <td class="px-2 py-2.5 text-center align-middle">${soldCellHtml}</td>
           <td class="px-2 py-2.5 text-center align-middle">${stockCellHtml}</td>
           <td class="px-2 py-2.5 text-right font-bold text-blue-600 text-xs align-middle">${formatVND(fin.priceUnit)}</td>
-          <td class="px-2 py-2.5 text-right font-bold text-xs align-middle ${fin.profitUnit >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${formatVND(fin.profitUnit)}</td>
           <td class="px-2 py-2.5 text-center align-middle"><select ${!isEditable ? 'disabled' : ''} onchange="updateProductStatus(${idx}, this.value)" class="text-[11px] px-2 py-1 rounded-full font-bold ${badgeStyle} border-0 ${isEditable ? 'cursor-pointer' : 'cursor-not-allowed opacity-90'} outline-none">
             <option value="Chờ xác nhận" ${p.status === 'Chờ xác nhận' ? 'selected' : ''}>Chờ xác nhận</option>
             <option value="Đang giao" ${p.status === 'Đang giao' ? 'selected' : ''}>Đang giao</option>
@@ -2837,6 +2831,7 @@ let draggedProdImgIdx = null;
       document.getElementById('modalTitle').innerText = "Thêm Sản Phẩm Mới"; document.getElementById('modalSkuDisplay').innerText = `Mã SKU cố định mới: ${nextSku}`;
       document.getElementById('prodSoldQty').value = "0"; document.getElementById('prodStockQty').value = "0"; document.getElementById('prodStatus').value = "Chờ xác nhận";
       document.getElementById('productModal').classList.remove('hidden'); document.getElementById('productModal').classList.add('flex');
+      setTimeout(() => { const f = document.getElementById('productForm'); if (f) f.scrollTop = 0; }, 0);
     }
     function closeModal() { document.getElementById('productModal').classList.add('hidden'); document.getElementById('productModal').classList.remove('flex'); }
     function editProduct(idx) {
@@ -2845,7 +2840,7 @@ let draggedProdImgIdx = null;
       const sku = p.sku || `TL-${String(idx + 1).padStart(3, '0')}`;
       document.getElementById('editIndex').value = idx; document.getElementById('oldProdName').value = p.name; document.getElementById('prodSku').value = sku;
       document.getElementById('prodName').value = p.name; document.getElementById('prodCategory').value = p.category || "";
-      document.getElementById('prodSpecs').value = p.specs || ""; document.getElementById('prodPros').value = p.pros || ""; document.getElementById('prodCons').value = p.cons || "";
+      document.getElementById('prodSpecs').value = p.specs || "";
       document.getElementById('prodSizeText').value = p.sizeText || "";
       document.getElementById('prodSoldQty').value = p.soldQty; document.getElementById('prodStockQty').value = p.stockQty;
       document.getElementById('prodPrice').value = p.price; document.getElementById('prodStatus').value = p.status;
@@ -2853,6 +2848,7 @@ let draggedProdImgIdx = null;
       renderImagePreviews(); renderVideoPreviews(); renderFormulaPreview(); renderSizePreview(); validateProductNameDuplicate();
       document.getElementById('modalTitle').innerText = `Chỉnh Sửa: ${p.name}`; document.getElementById('modalSkuDisplay').innerText = `Mã SKU cố định: ${sku}`;
       document.getElementById('productModal').classList.remove('hidden'); document.getElementById('productModal').classList.add('flex');
+      setTimeout(() => { const f = document.getElementById('productForm'); if (f) f.scrollTop = 0; }, 0);
     }
     async function handleSave(e) {
       e.preventDefault(); if (!isEditable) return;
@@ -2865,7 +2861,7 @@ let draggedProdImgIdx = null;
         sku: document.getElementById('prodSku').value || getNextFixedSku(products),
         name: newName, category: document.getElementById('prodCategory').value.trim(),
         seller: existingProd ? (existingProd.seller || "") : "",
-        specs: document.getElementById('prodSpecs').value.trim(), pros: document.getElementById('prodPros').value.trim(), cons: document.getElementById('prodCons').value.trim(),
+        specs: document.getElementById('prodSpecs').value.trim(), pros: existingProd ? (existingProd.pros || "") : "", cons: existingProd ? (existingProd.cons || "") : "",
         formulaImages: currentFormulaImages,
         sizeImage: currentSizeImage,
         sizeText: document.getElementById('prodSizeText').value.trim(),
