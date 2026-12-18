@@ -2737,6 +2737,68 @@
           </div>`;
       }).join('');
     }
+async function handleMultipleImages(e) {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+      const prodName = document.getElementById('prodName').value.trim();
+      const editIdx = document.getElementById('editIndex').value;
+      if (!prodName) {
+        alert("Vui lòng nhập Tên sản phẩm trước khi tải ảnh!");
+        e.target.value = '';
+        return;
+      }
+      if (isDuplicateProductName(prodName, editIdx)) {
+        alert(`Tên "${prodName}" đã tồn tại!`);
+        e.target.value = '';
+        return;
+      }
+      const rem = 5 - currentImages.length;
+      if (rem <= 0) {
+        alert("Tối đa 5 ảnh sản phẩm!");
+        e.target.value = '';
+        return;
+      }
+      if (files.length > rem) alert(`Chỉ lấy thêm ${rem} ảnh (tối đa 5 ảnh/sản phẩm)!`);
+
+      const st = document.getElementById('compressStatus');
+      const btn = document.getElementById('btnSubmitSave');
+      if (st) st.classList.remove('hidden');
+      if (btn) { btn.disabled = true; btn.classList.add('opacity-50'); }
+
+      try {
+        for (const f of files.slice(0, rem)) {
+          const b64 = await compressImage(f, 1280, 0.85);
+          if (googleSheetUrl) {
+            const res = await uploadBase64ToDrive(b64, prodName, `Anh_SP_${currentImages.length + 1}_${Date.now()}.jpg`);
+            currentImages.push(res.url);
+            if (res.folderUrl) currentFolderUrl = res.folderUrl;
+          } else {
+            currentImages.push(b64);
+          }
+        }
+      } finally {
+        if (st) st.classList.add('hidden');
+        if (btn) { btn.disabled = false; btn.classList.remove('opacity-50'); }
+        renderImagePreviews();
+        e.target.value = '';
+      }
+    }
+
+    function removeImage(i) {
+      const u = currentImages[i];
+      if (u && u.startsWith("http")) deletedDriveUrls.push(u);
+      currentImages.splice(i, 1);
+      renderImagePreviews();
+    }
+
+    function swapProductImages(fromIdx, toIdx) {
+      if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= currentImages.length || toIdx >= currentImages.length) return;
+      const tmp = currentImages[fromIdx];
+      currentImages[fromIdx] = currentImages[toIdx];
+      currentImages[toIdx] = tmp;
+      renderImagePreviews();
+    }
+
 let draggedProdImgIdx = null;
 
     function renderImagePreviews() {
