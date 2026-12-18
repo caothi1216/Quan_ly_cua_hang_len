@@ -286,7 +286,6 @@
             <thead class="bg-slate-100 border-b border-slate-200 text-slate-700 uppercase font-semibold text-[10px] sm:text-[11px] sticky top-0 z-20 shadow-sm">
               <tr>
                 <th class="px-2 sm:px-3 py-2.5 text-center w-24 sm:w-32 bg-slate-100 sticky-img-th">Ảnh SP</th>
-                <th class="px-2 sm:px-3 py-2.5 text-center w-24 sm:w-28 bg-slate-100">Kích Thước SP</th>
                 <th class="px-2 py-2.5 text-center w-20 sm:w-24 bg-slate-100">Video SP</th>
                 <th class="px-3 sm:px-4 py-2.5 bg-slate-100">Sản Phẩm & Mô Tả</th>
                 <th class="px-2 sm:px-3 py-2.5 bg-slate-100">Phân Loại</th>
@@ -686,8 +685,6 @@
         <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
           <div id="specModalSellerRow" class="hidden pb-1.5 border-b border-slate-200"><span class="font-bold text-slate-800"><i class="fa-solid fa-user-tag text-teal-600 mr-1"></i> Người bán / Nguồn:</span><span id="specModalSeller" class="text-slate-700 font-semibold ml-1"></span></div>
           <div><span class="font-bold text-slate-800 block mb-0.5"><i class="fa-solid fa-align-left text-blue-600 mr-1"></i> Mô tả sản phẩm:</span><p id="specModalSpecs" class="text-slate-600 whitespace-pre-line leading-relaxed"></p></div>
-          <div class="border-t border-slate-200 pt-2"><span class="font-bold text-emerald-700 block mb-0.5"><i class="fa-solid fa-thumbs-up mr-1"></i> Ưu điểm:</span><p id="specModalPros" class="text-slate-600 whitespace-pre-line leading-relaxed"></p></div>
-          <div class="border-t border-slate-200 pt-2"><span class="font-bold text-amber-700 block mb-0.5"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Nhược điểm / Lưu ý:</span><p id="specModalCons" class="text-slate-600 whitespace-pre-line leading-relaxed"></p></div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
           <button type="button" onclick="copyCustomerConsultText()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-semibold shadow-sm transition flex items-center gap-1.5"><i class="fa-regular fa-copy"></i> Copy Tin Nhắn Tư Vấn Gửi Khách</button>
@@ -1835,8 +1832,6 @@
       const sr = document.getElementById('specModalSellerRow');
       if (p.seller && p.seller.trim()) { sr.classList.remove('hidden'); document.getElementById('specModalSeller').innerText = p.seller; } else sr.classList.add('hidden');
       document.getElementById('specModalSpecs').innerText = p.specs && p.specs.trim() ? p.specs : "Chưa cập nhật mô tả sản phẩm.";
-      document.getElementById('specModalPros').innerText = p.pros && p.pros.trim() ? p.pros : "Chưa cập nhật ưu điểm.";
-      document.getElementById('specModalCons').innerText = p.cons && p.cons.trim() ? p.cons : "Không có lưu ý đặc biệt.";
       document.getElementById('techSpecModal').classList.remove('hidden'); document.getElementById('techSpecModal').classList.add('flex');
     }
     function closeTechSpecModal() { document.getElementById('techSpecModal').classList.add('hidden'); document.getElementById('techSpecModal').classList.remove('flex'); }
@@ -1847,8 +1842,6 @@
       if (p.category) msg += `📂 Phân loại: ${p.category}\n`;
       msg += `💰 Giá bán: ${formatVND(p.price)}\n`;
       if (p.specs) msg += `\n📝 *Mô tả sản phẩm:*\n${p.specs}\n`;
-      if (p.pros) msg += `\n✅ *Ưu điểm:*\n${p.pros}\n`;
-      if (p.cons) msg += `\n⚠️ *Lưu ý:*\n${p.cons}\n`;
       if (vids.length) msg += `\n🎬 *Video thực tế:*\n${vids.join("\n")}\n`;
       if (p.driveFolderUrl) msg += `\n📁 *Thư mục hình ảnh & tài liệu chi tiết:*\n${p.driveFolderUrl}`;
       else if (imgs.length) msg += `\n🖼️ *Hình ảnh thực tế:*\n${imgs.join("\n")}`;
@@ -1959,7 +1952,7 @@
       document.getElementById('tablePageButtons').innerHTML = buildPaginationButtonsHtml(currentTablePage, totalPages, 'goToTablePage');
 
       if (!pageItems.length) {
-        tbody.innerHTML = `<tr><td colspan="12" class="text-center py-8 text-slate-400 text-xs">Không tìm thấy sản phẩm nào phù hợp.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" class="text-center py-8 text-slate-400 text-xs">Không tìm thấy sản phẩm nào phù hợp.</td></tr>`;
         return;
       }
 
@@ -2036,7 +2029,6 @@
 
         return `<tr class="hover:bg-slate-50/90 transition border-b border-slate-100">
           <td class="px-2 py-2.5 text-center align-middle sticky-img-td">${imgHtml}</td>
-          <td class="px-2 py-2.5 text-center align-middle">${sizeHtml}</td>
           <td class="px-2 py-2.5 text-center align-middle">${videoHtml}</td>
           <td class="px-3 sm:px-4 py-2.5 align-middle">
             <div class="font-bold text-slate-900 text-xs sm:text-[13px] leading-snug">${escapeHtml(p.name)}</div>
